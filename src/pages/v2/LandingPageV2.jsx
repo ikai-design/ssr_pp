@@ -16,6 +16,7 @@ import { useCanonicalLink } from '../../hooks/useCanonicalLink';
 import { buildLandingJsonLd } from '../../seo/landingJsonLd';
 import { V2_FAQ_ITEMS } from '../../content/v2Faq';
 import { HomeHero } from './home/HomeHero';
+import { FreeForever } from './home/FreeForever';
 import { ContentRow } from './ContentRow';
 import { V2_ASSETS } from './v2Assets';
 import '../../App.css';
@@ -579,6 +580,8 @@ export default function LandingPageV2() {
             </ScrollReveal>
           </div>
         </section>
+
+        <FreeForever />
 
         <section id="compare" className="v2-compare">
           <div className="container">
