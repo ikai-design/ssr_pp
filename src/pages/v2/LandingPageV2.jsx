@@ -20,6 +20,7 @@ import { ContentRow } from './ContentRow';
 import { V2_ASSETS } from './v2Assets';
 import '../../App.css';
 import './v2lp.css';
+import './home.css';
 import {
   RecordAnimation,
   PolishAnimation,
@@ -386,7 +387,7 @@ export default function LandingPageV2() {
   };
 
   return (
-    <div className="app-wrapper app-wrapper--v2">
+    <div className="app-wrapper app-wrapper--v2 app-wrapper--home">
       <header className={`app-header${mobileNavOpen ? ' mobile-nav-open' : ''}${scrolled ? ' app-header--scrolled' : ''}`}>
         <div className="container header-container">
           <Link to={V2_PATH} className="logo" tabIndex={headerNavTabIndex} onClick={handleLogoClick}>

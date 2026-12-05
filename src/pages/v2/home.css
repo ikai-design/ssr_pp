@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap');
+
+/* Homepage redesign — direction A "Jam energy".
+   Everything here is scoped to .app-wrapper--home (homepage only).
+   .app-wrapper--v2 is shared with /privacy, /terms and the error pages: never restyle it here.
+   Spec: docs/SPEC-homepage-redesign-2026-12.md §2 */
+
+/* ── 2.2 Tokens ─────────────────────────────────────────────── */
+.app-wrapper--home {
+  /* Colour */
+  --h-bg: #f7f7f4;            /* page */
+  --h-surface: #ffffff;       /* cards, frame */
+  --h-surface-soft: #efefea;  /* media wells, chips */
+  --h-ink: #121212;           /* text, CTA bg */
+  --h-muted: #5b5b57;         /* secondary text: 6.35:1 on bg, 5.9:1 on surface-soft */
+  --h-line: #e3e3dc;          /* hairlines, card borders (decorative) */
+  --h-line-strong: #cfcfc6;
+  --h-zoom: #ffd60a;          /* brand motif "zoom" – background only, ink text on top (13.3:1) */
+  --h-zoom-soft: #fff1a8;     /* Free card bg; muted text on it 5.98:1 */
+  --h-record: #e5372b;        /* decorative dot only – NEVER text (3.98:1) */
+  --h-sticker-1: #c9ccff;     /* periwinkle */
+  --h-sticker-2: #c8f2d3;     /* mint */
+  --h-sticker-3: #ffd9c2;     /* peach */
+  --h-sticker-4: #fff1a8;     /* butter */
+  --h-grid: linear-gradient(rgb(0 0 0 / 0.045) 1px, transparent 1px) 0 0 / 32px 32px,
+            linear-gradient(90deg, rgb(0 0 0 / 0.045) 1px, transparent 1px) 0 0 / 32px 32px;
+
+  /* Type */
+  --h-font-display: 'Instrument Sans', 'Inter', system-ui, sans-serif;
+  --h-font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --h-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --h-weight-display: 650;    /* Instrument Sans is variable 400–700 */
+  --h-track-display: -0.045em;
+  --h-type-h1: clamp(2.6rem, 1.2rem + 5.2vw, 5.4rem);
+  --h-type-h2: clamp(2rem, 1.2rem + 2.8vw, 3.4rem);
+  --h-type-h3: 1.3125rem;     /* 21px – card titles */
+  --h-type-h3-sm: 1.0625rem;  /* 17px – small card titles */
+  --h-type-lead: clamp(1.05rem, 0.95rem + 0.4vw, 1.25rem);
+  --h-type-body: 1rem;
+  --h-type-small: 0.875rem;
+  --h-type-label: 0.75rem;    /* mono labels, uppercase, 0.06em tracking */
+
+  /* Space */
+  --h-section: 120px;
+  --h-gap: 16px;
+  --h-container: 1200px;
+
+  /* Radius */
+  --h-r-sm: 10px;
+  --h-r-btn: 14px;
+  --h-r-md: 16px;
+  --h-r-lg: 24px;
+  --h-r-xl: 32px;
+  --h-r-pill: 999px;
+
+  /* Shadow */
+  --h-shadow-frame: 0 30px 80px -20px rgb(0 0 0 / 0.18), 0 2px 6px rgb(0 0 0 / 0.04);
+  --h-shadow-sticker: 0 10px 24px -8px rgb(0 0 0 / 0.22), 0 0 0 1px rgb(0 0 0 / 0.05);
+  --h-shadow-cta: 0 1px 0 rgb(255 255 255 / 0.15) inset, 0 4px 0 #000, 0 10px 24px rgb(0 0 0 / 0.14);
+
+  /* Motion */
+  --h-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Re-point legacy v2 tokens so restyled-but-unchanged sections pick up the new look */
+  --v2-bg: var(--h-bg);
+  --v2-bg-soft: var(--h-surface-soft);
+  --v2-text: var(--h-ink);
+  --v2-text-hover: #000;
+  --v2-text-muted: var(--h-muted);
+  --v2-border: var(--h-line);
+  --v2-border-strong: var(--h-line-strong);
+  --v2-display: var(--h-font-display);
+  --v2-radius-lg: var(--h-r-lg);
+
+  background: var(--h-bg);
+  color: var(--h-ink);
+}
+@media (max-width: 600px) {
+  .app-wrapper--home { --h-section: 80px; }
+}
+
+.app-wrapper--home :is(.heading-1, .heading-2, .heading-3, .v2-display) {
+  font-family: var(--h-font-display);
+  font-weight: var(--h-weight-display);
+  letter-spacing: var(--h-track-display);
+}
+
+/* ── 2.3 Shared primitives ──────────────────────────────────── */
+.app-wrapper--home .h-container {
+  width: min(var(--h-container), 100% - 48px);
+  margin-inline: auto;
+}
+
+.app-wrapper--home .h-section { padding-top: var(--h-section); }
+.app-wrapper--home .h-section--last { padding-bottom: var(--h-section); }
+
+.app-wrapper--home .h-label {
+  font: 500 var(--h-type-label)/1 var(--h-font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--h-muted);
+}
+
+.app-wrapper--home .h-h2 {
+  font-family: var(--h-font-display);
+  font-weight: var(--h-weight-display);
+  letter-spacing: var(--h-track-display);
+  font-size: var(--h-type-h2);
+  line-height: 1.05;
+  text-wrap: balance;
+  margin-top: 14px;
+}
+.app-wrapper--home .h-h2 mark {
+  background: var(--h-zoom);
+  color: var(--h-ink);
+  padding: 0 0.12em;
+  border-radius: 0.18em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.app-wrapper--home .h-lead {
+  font-size: 18px;
+  color: var(--h-muted);
+  margin-top: 16px;
+  max-width: 40rem;
+}
+
+.app-wrapper--home .h-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 22px;
+  border-radius: var(--h-r-btn);
+  font: 600 16px/1 var(--h-font-body);
+  text-decoration: none;
+  transition: transform 0.18s var(--h-ease), box-shadow 0.18s var(--h-ease), border-color 0.18s var(--h-ease);
+}
+.app-wrapper--home .h-btn--primary {
+  background: var(--h-ink);
+  color: #fff;
+  box-shadow: var(--h-shadow-cta);
+}
+.app-wrapper--home .h-btn--primary:hover { transform: translateY(-1px); }
+.app-wrapper--home .h-btn--primary:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #000;
+}
+.app-wrapper--home .h-btn--ghost {
+  background: var(--h-surface);
+  color: var(--h-ink);
+  border: 1px solid var(--h-line);
+}
+.app-wrapper--home .h-btn--ghost:hover { border-color: var(--h-ink); }
+
+.app-wrapper--home .h-card {
+  background: var(--h-surface);
+  border: 1px solid var(--h-line);
+  border-radius: var(--h-r-lg);
+  padding: 26px;
+  position: relative;
+  overflow: hidden;
+}
+
+.app-wrapper--home :focus-visible {
+  outline: 2px solid var(--h-ink);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-wrapper--home *,
+  .app-wrapper--home *::before,
+  .app-wrapper--home *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
