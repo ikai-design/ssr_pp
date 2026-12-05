@@ -15,6 +15,7 @@ Companion to `docs/PRD-homepage-redesign-2026-12.md`. Read the PRD first; it exp
 7. Copy marked `NEEDS APPROVAL` goes in exactly as drafted. Don't rewrite copy on your own.
 8. If something is ambiguous, stop and ask. Don't guess facts (prices, ratings, competitor features).
 9. After each task, run the **task check** (§9) and attach the screenshot paths in your report.
+10. **Product UI = extension 2.7.0.** Any number, label or mock-up of the product (zoom depths, quality names, resolutions, aspect ratios, camera options) must come from PRD §6.4. Never use old-editor terms (Simple View, All Settings, Auto Spotlight) and never invent options.
 
 Suggested model per task: **S** = Sonnet-class, **H** = Haiku-class is fine.
 
@@ -169,9 +170,9 @@ Create `public/v2/home/` and generate these. **Keep the originals; delete nothin
 
 | Output | Source | Command |
 |---|---|---|
-| `tab-record.mp4` | `public/demo/Demo_hero_June2026_New.mp4_OG.mp4` | `ffmpeg -y -i SRC -an -vf "scale=1600:-2:flags=lanczos,fps=30" -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -movflags +faststart OUT` |
-| `tab-zoom.mp4` (placeholder until C3) | `public/v2/compare/After.mp4` | same |
-| `tab-edit.mp4` | `public/demo/Light_prod_demo_june_2026.mp4` | same |
+| `tab-record.mp4` (placeholder until M3) | `public/demo/Demo_hero_June2026_New.mp4_OG.mp4` | `ffmpeg -y -i SRC -an -vf "scale=1600:-2:flags=lanczos,fps=30" -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -movflags +faststart OUT` |
+| `tab-zoom.mp4` (placeholder until M1) | `public/v2/compare/After.mp4` → later the **M1** clip | same |
+| `tab-edit.mp4` (placeholder until M2; old editor, PRD R6) | `public/demo/Light_prod_demo_june_2026.mp4` | same |
 | `use-client-handoff.mp4` | `public/v2/use-cases/Client handoff.mp4` | same, but `scale=1280:-2`, `-crf 28` |
 | `use-product-walkthrough.mp4` | `public/v2/use-cases/Product walkthrough.mp4` | same as above |
 | `use-bug-repro.mp4` | `public/v2/use-cases/Bug or support repro.mp4` | same as above |
@@ -179,16 +180,36 @@ Create `public/v2/home/` and generate these. **Keep the originals; delete nothin
 
 Budgets: tab mp4 ≤ 1.5 MB and use-case mp4 ≤ 1.2 MB. If a file is over budget, raise `-crf` by 2 and retry (max `-crf 32`). Poster ≤ 80 KB; if over, use `-q:v 7`. This machine's ffmpeg has **no libwebp**, so posters are JPEG.
 
+### 4.1b Screenshots from the 2.7.0 app (T2, and again whenever M2–M5 arrive)
+Sources are Eugene's Retina PNGs (PRD §6.3, M2–M5), copied into `prototypes/homepage-direction/app-2.7.0/` (originals, untouched). Web files go to `public/v2/home/`.
+
+1. **Crop** to the app window content (no macOS shadow, no desktop). Target ratio **16:9** for hero tabs (crop, don't stretch; keep the preview and the right panel fully visible).
+2. **Camera bubble swap (only if PRD C8 says so):** Claude does this step, not the implementing model. Overlay the approved portrait with a circle mask at the bubble's exact position and size, then compare side by side with the original.
+3. **Export two widths** as JPEG (this ffmpeg has no libwebp; it does have `libsvtav1`, but JPEG keeps it simple):
+   `ffmpeg -y -i SRC.png -vf "scale=2000:-2:flags=lanczos" -q:v 3 OUT-2000.jpg` and `ffmpeg -y -i SRC.png -vf "scale=1000:-2:flags=lanczos" -q:v 3 OUT-1000.jpg`.
+   Budgets: `-2000` ≤ 260 KB, `-1000` ≤ 90 KB. If over, raise `-q:v` by 1 (max 6). Check that small UI text stays legible at 1000 px.
+
+| Output base name | Source | Used in |
+|---|---|---|
+| `tab-edit-shot` | M2 (Style tab + selected zoom block) | Tab 03 (replaces `tab-edit.mp4`) |
+| `tab-record-shot` | M3 (recording in progress) | Tab 01 (replaces `tab-record.mp4`) |
+| `tab-export-shot` | M4 (export popover, or progress state) | Tab 04 (replaces `ExportAnimation`) |
+| `feat-ratios-shot` | M5 aspect-ratio dropdown *(optional)* | Bento "Crop and aspect ratios" (replaces `RatiosViz`) |
+
+When M1 (the auto-zoom MP4) arrives, re-run the `tab-zoom.mp4` row of §4.1 with it as SRC; its poster must be an **unzoomed** frame (`-ss 0.5`).
+
 ### 4.2 `v2Assets.js` (T2)
-Add a `home` key (keep existing keys untouched):
+Add a `home` key (keep existing keys untouched). A tab is either a **video** (`src` + `poster`) or a **shot** (`img` + `srcSet` + `width`/`height`). Swap an entry from video to shot when its M-item arrives; components must handle both.
 ```js
 const H = `${import.meta.env.BASE_URL}v2/home/`;
+const shot = (name) => ({ img: `${H}${name}-1000.jpg`, srcSet: `${H}${name}-1000.jpg 1000w, ${H}${name}-2000.jpg 2000w`, width: 2000, height: 1125 });
 // …
 home: {
   tabs: {
-    record: { src: `${H}tab-record.mp4`, poster: `${H}tab-record.jpg` },
-    zoom:   { src: `${H}tab-zoom.mp4`,   poster: `${H}tab-zoom.jpg` },   // PLACEHOLDER – replace with C3 clip
-    edit:   { src: `${H}tab-edit.mp4`,   poster: `${H}tab-edit.jpg` },
+    record: { src: `${H}tab-record.mp4`, poster: `${H}tab-record.jpg` },   // → shot('tab-record-shot') when M3 arrives
+    zoom:   { src: `${H}tab-zoom.mp4`,   poster: `${H}tab-zoom.jpg` },     // PLACEHOLDER – re-encode from M1; always a video
+    edit:   { src: `${H}tab-edit.mp4`,   poster: `${H}tab-edit.jpg` },     // → shot('tab-edit-shot') when M2 arrives
+    export: null,                                                          // → shot('tab-export-shot') when M4 arrives; null = ExportAnimation
   },
   useCases: {
     clientHandoff:      { src: `${H}use-client-handoff.mp4`,      poster: `${H}use-client-handoff.jpg` },
@@ -290,8 +311,8 @@ Data (inside the file):
 const TABS = [
   { id: 'record', n: '01', label: 'Record',    caption: 'Record a tab, window or screen',       frame: 'recording · tab',             media: V2_ASSETS.home.tabs.record, desc: 'A Chrome tab being recorded.' },
   { id: 'zoom',   n: '02', label: 'Auto-zoom', caption: 'Every click becomes a zoom',           frame: 'auto-zoom · on every click',  media: V2_ASSETS.home.tabs.zoom,   desc: 'The recording zooms in on each click and back out.' },
-  { id: 'edit',   n: '03', label: 'Edit',      caption: 'Trim, frame, background, zoom blocks', frame: 'editor · background & frame', media: V2_ASSETS.home.tabs.edit,   desc: 'The editor: choosing a background, frame and zoom blocks on the timeline.' },
-  { id: 'export', n: '04', label: 'Export',    caption: 'MP4 up to 4K, saved on your device',   frame: 'export · on your device',     media: null /* uses <ExportAnimation/> */, desc: 'Exporting an MP4 to the computer.' },
+  { id: 'edit',   n: '03', label: 'Edit',      caption: 'Background, frame, camera, zoom blocks', frame: 'editor · style, zoom, camera', media: V2_ASSETS.home.tabs.edit,   desc: 'The editor: a background, a window frame, the camera bubble and a selected zoom block on the timeline.' },
+  { id: 'export', n: '04', label: 'Export',    caption: 'MP4 up to 4K, saved on your device',   frame: 'export · on your device',     media: V2_ASSETS.home.tabs.export /* null → <ExportAnimation/> */, desc: 'Export settings: Standard, High or Max quality, up to 4K, saved as an MP4 on the computer.' },
 ];
 const ADVANCE_MS = 7000;
 ```
@@ -305,7 +326,9 @@ Structure:
     div.h-frame__bar aria-hidden  (3 dots + mono text = active frame label)
     div role=tabpanel id=`panel-${id}` aria-labelledby=`tab-${id}` hidden={!active} .h-panel   ×4
       p.visually-hidden {desc}
-      LazyVideo(src,poster,label=desc,active) | <ExportAnimation/> for export
+      media.src  → LazyVideo(src,poster,label=desc,active)
+      media.img  → <img className="h-shot" src={img} srcSet={srcSet} sizes="(max-width: 1100px) 100vw, 1060px" width height alt={desc} loading={first tab ? 'eager' : 'lazy'} decoding="async">
+      media null → <ExportAnimation/>
       span.h-panel__caption {caption}
   Sticker ×4 (aria-hidden)
 ```
@@ -322,6 +345,7 @@ Styles:
 - `.h-frame`: `max-width:1080px; margin:20px auto 0; text-align:left; background: var(--h-surface); border:1px solid var(--h-line); border-radius: var(--h-r-lg); padding:10px; box-shadow: var(--h-shadow-frame);`
 - `.h-frame__bar`: flex, gap 6px, padding `4px 6px 10px`. Dots: 10px circles `var(--h-line)`. Text: mono 12px muted, `margin-left: 12px`.
 - `.h-panel`: `aspect-ratio: 16/9; border-radius: 14px; overflow:hidden; position:relative; background: var(--h-surface-soft);`. For the export panel: `ExportAnimation` renders `.ssr-animation-shell`, which forces `aspect-ratio: 16 / 10` (see `animations.css`). Override it, scoped: `.app-wrapper--home .h-panel .ssr-animation-shell { position:absolute; inset:0; aspect-ratio:auto; height:100%; }`. Check that the export card is centred and not clipped at 1440 and 390.
+- `.h-shot`: `position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position: top left; display:block;`. A shot panel's `desc` is its `alt`, so drop the visually hidden `<p>` for shot panels (no double announcement).
 - `.h-panel__caption`: absolute, `left:16px; bottom:16px; padding: 8px 12px; border-radius:10px; background: rgb(18 18 18 / .82); color:#fff; font-size:13px; backdrop-filter: blur(6px);`
 
 #### Stickers (part of T6)
@@ -329,7 +353,7 @@ Styles:
 
 | # | Icon (lucide) | Title | Small | Colour | Position (desktop) | Rotate | Bob delay |
 |---|---|---|---|---|---|---|---|
-| 1 | `MousePointer2` | Click | → zoom 1.8× | `--h-sticker-4` | `left:-18px; top:26%` | -6deg | 0s |
+| 1 | `MousePointer2` | Click | → zoom 1.5× | `--h-sticker-4` | `left:-18px; top:26%` | -6deg | 0s |
 | 2 | `Film` | MP4 | up to 4K | `--h-sticker-1` | `right:-26px; top:14%` | 5deg | -2s |
 | 3 | `X` | No watermark | ever | `--h-sticker-2` | `right:-10px; bottom:16%` | -4deg | -4s |
 | 4 | `FolderClosed` | Stays on your device | — | `--h-sticker-3` | `left:2%; bottom:-18px` | 3deg | -1s |
@@ -338,7 +362,7 @@ Styles:
 At ≤ 1180px: stickers 1–3 use `left:0` / `right:0`. At **≤ 760px: `display:none`**.
 
 ### 5.6 `FeatureBento.jsx` (T9)
-Reuse the existing `FEATURES` array text (move it to `src/pages/v2/home/features.js` with the same strings). Layout config:
+Reuse the existing `FEATURES` array text (move it to `src/pages/v2/home/features.js` with the same strings). If Eugene approves the optional 2.7.0 body tweaks (PRD §6.2), replace only those three bodies, word for word. "Microphone and system audio" depends on PRD C9. Layout config:
 
 | Feature | Size | Visual |
 |---|---|---|
@@ -361,6 +385,7 @@ Grid:
 - Card titles are `<h3>`, card bodies `<p>`. Cards are `<article>`.
 
 `WebcamViz` (aria-hidden): a 110px-high well `var(--h-surface-soft)`, radius 12. Two text bars (10px high, `var(--h-line)`, at top-left), and a 64px circle at bottom-right with a `linear-gradient(135deg, var(--h-sticker-1), var(--h-sticker-3))` fill, 3px white border and a soft shadow.
+`RatiosViz` is replaced by the `feat-ratios-shot` image when M5 exists (same 110px-high well, `object-fit: cover`, `alt=""` because the card text already says it).
 `RatiosViz` (aria-hidden): a row of 4 outlined boxes (1.5px ink border, radius 6, mono 11px labels) aligned at the bottom, 110px high: 16:9 (96×54, filled `var(--h-zoom)`, no border), 9:16 (40×72), 1:1 (60×60), 4:3 (72×54).
 
 ### 5.7 `FreeForever.jsx` (T10)
