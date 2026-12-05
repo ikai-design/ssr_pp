@@ -19,6 +19,7 @@ import { buildLandingJsonLd } from '../../seo/landingJsonLd';
 import { V2_FAQ_ITEMS } from '../../content/v2Faq';
 import { HomeHero } from './home/HomeHero';
 import { FreeForever } from './home/FreeForever';
+import { FeatureBento } from './home/FeatureBento';
 import { CompareSection } from './home/CompareSection';
 import { LazyVideo } from './home/LazyVideo';
 import { ContentRow } from './ContentRow';
@@ -82,41 +83,6 @@ const HOW_IT_WORKS_STEPS = [
     title: 'Export MP4 directly to your device',
     body: 'Download the finished MP4 directly to your device.',
     Animation: ExportAnimation,
-  },
-];
-
-const FEATURES = [
-  {
-    title: 'Auto zoom on clicks',
-    body: 'Every click becomes a smooth zoom. Each one is a block on the timeline you can move, resize, delete or add.',
-  },
-  {
-    title: 'Webcam overlay',
-    body: 'Your camera records as a separate track, so you can move, resize, reshape or hide it after recording.',
-  },
-  {
-    title: 'Pause and resume',
-    body: 'Stop mid-take, switch context, and continue the same recording instead of starting over.',
-  },
-  {
-    title: 'Crop and aspect ratios',
-    body: 'Crop to the area that matters, or export as 16:9, 9:16, 1:1, 4:3 or 3:4 for any platform.',
-  },
-  {
-    title: 'Backgrounds and browser frames',
-    body: 'Gradients, solid colours or your own image, with a clean browser window frame around the recording.',
-  },
-  {
-    title: 'MP4 up to 4K',
-    body: 'Hardware-accelerated export from 720p to 4K, processed on your computer. No watermark.',
-  },
-  {
-    title: 'Recordings library',
-    body: 'Every recording is saved on your device, so you can reopen it, re-edit it and export again.',
-  },
-  {
-    title: 'Microphone and system audio',
-    body: 'Record your voice together with tab or system audio.',
   },
 ];
 
@@ -467,26 +433,7 @@ export default function LandingPageV2() {
           </div>
         </section>
 
-        <section id="features" className="v2-features">
-          <div className="container">
-            <ScrollReveal>
-              <div className="v2-section-header">
-                <p className="v2-section-label">Features</p>
-                <h2 className="heading-2">Everything you need for a clean demo video.</h2>
-              </div>
-            </ScrollReveal>
-            <ScrollReveal delayMs={80}>
-              <ul className="v2-feature-grid">
-                {FEATURES.map(({ title, body }) => (
-                  <li key={title} className="v2-feature-card">
-                    <h3 className="v2-feature-card__title">{title}</h3>
-                    <p className="v2-body-text">{body}</p>
-                  </li>
-                ))}
-              </ul>
-            </ScrollReveal>
-          </div>
-        </section>
+        <FeatureBento />
 
         <FreeForever />
 
