@@ -535,11 +535,11 @@ export default function LandingPageV2() {
           </div>
         </section>
 
-        <section id="how-it-works" className="v2-how-privacy">
+        <section id="how-it-works" className="v2-how-privacy h-how">
           <div className="container">
             <ScrollReveal>
               <div className="v2-section-header">
-                <p className="v2-section-label">How it works</p>
+                <p className="h-label">[02] How it works</p>
                 <h2 className="heading-2">Record, polish, export — locally.</h2>
               </div>
             </ScrollReveal>
@@ -547,6 +547,7 @@ export default function LandingPageV2() {
               {HOW_IT_WORKS_STEPS.map((step, index) => (
                 <ScrollReveal key={step.title} delayMs={index * 80}>
                   <ContentRow
+                    number={String(index + 1).padStart(2, '0')}
                     title={step.title}
                     body={step.body}
                     bareVisual
@@ -554,21 +555,6 @@ export default function LandingPageV2() {
                   />
                 </ScrollReveal>
               ))}
-              <ScrollReveal delayMs={320}>
-                <ContentRow
-                  id="privacy"
-                  title="Your recordings stay on your device."
-                  body="No account, no default upload, no cloud storage."
-                  className="v2-content-row--privacy"
-                  bareVisual
-                  copyFooter={
-                    <Link to={PRIVACY_POLICY_URL} className="v2-text-link">
-                      Full privacy details
-                    </Link>
-                  }
-                  visual={<PrivacyAnimation />}
-                />
-              </ScrollReveal>
             </div>
           </div>
         </section>
@@ -650,6 +636,31 @@ export default function LandingPageV2() {
                   </p>
                 </div>
               </div>
+            </ScrollReveal>
+          </div>
+        </section>
+
+        <section id="privacy" className="h-section h-privacy">
+          <div className="container">
+            <ScrollReveal>
+              <div className="v2-section-header">
+                <p className="h-label">[06] Privacy</p>
+              </div>
+            </ScrollReveal>
+            <ScrollReveal delayMs={80}>
+              <ContentRow
+                headingLevel={2}
+                title="Your recordings stay on your device."
+                body="No account, no default upload, no cloud storage."
+                className="v2-content-row--privacy"
+                bareVisual
+                copyFooter={
+                  <Link to={PRIVACY_POLICY_URL} className="v2-text-link">
+                    Full privacy details
+                  </Link>
+                }
+                visual={<PrivacyAnimation />}
+              />
             </ScrollReveal>
           </div>
         </section>

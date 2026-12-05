@@ -383,3 +383,42 @@
 }
 
 .app-wrapper--home .h-stage { position: relative; margin-top: 56px; }
+
+/* ── Section rhythm + labels on restyled existing sections ─── */
+.app-wrapper--home .v2-section-header .h-label { display: inline-block; margin-bottom: 14px; }
+.app-wrapper--home main > section { scroll-margin-top: 5rem; }
+
+/* ── How it works (T8) — light, numbered rows ───────────────── */
+.app-wrapper--home .v2-how-privacy {
+  background: transparent;
+  color: var(--h-ink);
+  border-block: 0;
+  padding: var(--h-section) 0 0;
+}
+.app-wrapper--home .v2-how-privacy .heading-2,
+.app-wrapper--home .v2-how-privacy .v2-content-row__title { color: var(--h-ink); }
+.app-wrapper--home .v2-how-privacy .v2-body-text { color: var(--h-muted); }
+.app-wrapper--home .v2-how-privacy .v2-content-row,
+.app-wrapper--home .h-privacy .v2-content-row {
+  border-top: 1px solid var(--h-line);
+  padding-top: 32px;
+}
+.app-wrapper--home .v2-content-row__title {
+  font-family: var(--h-font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-size: var(--h-type-h3);
+}
+.app-wrapper--home .h-step { display: block; margin-bottom: 12px; }
+.app-wrapper--home .v2-how-privacy .v2-content-row__visual,
+.app-wrapper--home .h-privacy .v2-content-row__visual {
+  background: var(--h-surface-soft) !important;
+  border: 1px solid var(--h-line) !important;
+  border-radius: var(--h-r-lg);
+  box-shadow: none;
+}
+
+/* ── Privacy standalone (T12) ───────────────────────────────── */
+.app-wrapper--home .h-privacy .v2-section-header { margin-bottom: 8px; }
+.app-wrapper--home .h-privacy .v2-content-row__title { font-size: var(--h-type-h2); line-height: 1.05; letter-spacing: var(--h-track-display); font-weight: var(--h-weight-display); }
+.app-wrapper--home .v2-text-link { color: var(--h-ink); text-decoration: underline; text-underline-offset: 3px; }
