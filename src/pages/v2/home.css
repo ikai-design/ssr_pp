@@ -244,3 +244,142 @@
   .app-wrapper--home .h-hide-sm { display: none; }
   .app-wrapper--home .app-header .btn-header-cta { padding: 0 12px; font-size: 13px; }
 }
+
+/* ── Hero (SPEC §5.3, T5) ───────────────────────────────────── */
+.app-wrapper--home .h-hero {
+  position: relative;
+  padding: 72px 0 40px;
+  text-align: center;
+}
+.app-wrapper--home .h-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 30% 0;
+  background: var(--h-grid);
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 50% 0%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 80% at 50% 0%, #000 30%, transparent 75%);
+  pointer-events: none;
+}
+.app-wrapper--home .h-hero > .h-container { position: relative; }
+
+.app-wrapper--home .h-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 8px;
+  border-radius: var(--h-r-pill);
+  background: var(--h-surface);
+  border: 1px solid var(--h-line);
+  font-size: 13px;
+  color: var(--h-muted);
+}
+.app-wrapper--home .h-pill b {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--h-ink);
+  background: var(--h-surface-soft);
+  padding: 3px 8px;
+  border-radius: var(--h-r-pill);
+}
+.app-wrapper--home .h-rec-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--h-record);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--h-record) 18%, transparent);
+  flex: none;
+  margin-left: 6px;
+}
+
+.app-wrapper--home .h-hero__title {
+  font-family: var(--h-font-display);
+  font-weight: var(--h-weight-display);
+  letter-spacing: var(--h-track-display);
+  font-size: var(--h-type-h1);
+  line-height: 1.02;
+  max-width: 15ch;
+  margin: 28px auto 0;
+  text-wrap: balance;
+  color: var(--h-ink);
+}
+.app-wrapper--home .h-nowrap { white-space: nowrap; }
+.app-wrapper--home .h-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.14em;
+  padding: 0 0.2em 0 0.14em;
+  background: var(--h-zoom);
+  color: var(--h-ink);
+  border-radius: 0.22em;
+  transform: rotate(-2deg);
+  box-shadow: 0 0.06em 0 rgb(0 0 0 / 0.12);
+}
+.app-wrapper--home .h-chip svg { width: 0.7em; height: 0.7em; flex: none; }
+
+.app-wrapper--home .h-hero__sub {
+  max-width: 40rem;
+  margin: 24px auto 0;
+  font-size: var(--h-type-lead);
+  line-height: 1.55;
+  color: var(--h-muted);
+  text-wrap: pretty;
+}
+.app-wrapper--home .h-hero__actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 36px;
+}
+.app-wrapper--home .h-hero__platforms {
+  font-size: 13px;
+  color: var(--h-muted);
+  margin-top: 10px;
+}
+
+@media (max-width: 480px) {
+  .app-wrapper--home .h-hero { padding-top: 48px; }
+  .app-wrapper--home .h-hero__title { font-size: 2.3rem; }
+  .app-wrapper--home .h-chip { font-size: 0.92em; }
+}
+
+/* ── Proof line (SPEC §5.4) ─────────────────────────────────── */
+.app-wrapper--home .h-proof {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 22px;
+  font-size: 14px;
+  color: var(--h-muted);
+}
+.app-wrapper--home .h-proof--closing { margin-top: 18px; }
+.app-wrapper--home .h-proof__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--h-ink);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 6px;
+}
+.app-wrapper--home .h-proof__rating:hover { text-decoration: underline; text-underline-offset: 3px; }
+.app-wrapper--home .h-proof__rating svg { fill: var(--h-zoom); stroke: var(--h-ink); stroke-width: 1.5; }
+.app-wrapper--home .h-proof__sep {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--h-line-strong);
+}
+.app-wrapper--home .h-proof__check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.app-wrapper--home .h-proof__check svg { color: var(--h-ink); }
+@media (max-width: 480px) {
+  .app-wrapper--home .h-proof__sep { display: none; }
+}
+
+.app-wrapper--home .h-stage { position: relative; margin-top: 56px; }

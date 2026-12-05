@@ -15,7 +15,7 @@ import { ScrollReveal } from '../../components/ScrollReveal';
 import { useCanonicalLink } from '../../hooks/useCanonicalLink';
 import { buildLandingJsonLd } from '../../seo/landingJsonLd';
 import { V2_FAQ_ITEMS } from '../../content/v2Faq';
-import { HeroOverlay } from './HeroOverlay';
+import { HomeHero } from './home/HomeHero';
 import { ContentRow } from './ContentRow';
 import { V2_ASSETS } from './v2Assets';
 import '../../App.css';
@@ -482,7 +482,7 @@ export default function LandingPageV2() {
       </header>
 
       <main id="main-content">
-        <HeroOverlay />
+        <HomeHero />
 
         <section id="use-cases" className="v2-use-cases">
           <div className="container">
