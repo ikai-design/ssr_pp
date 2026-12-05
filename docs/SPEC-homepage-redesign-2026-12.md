@@ -127,7 +127,7 @@ Also add, scoped: headings inside `.app-wrapper--home` (`.heading-1, .heading-2,
 ### 2.3 Shared primitives (in `home.css`, all scoped under `.app-wrapper--home`)
 | Class | Spec |
 |---|---|
-| `.h-container` | `width: min(var(--h-container), 100% - 48px); margin-inline: auto;` Use it for new sections. Existing sections keep `.container`. |
+| `.h-container` | Same gutters as the v2 `.container`: `padding-inline: 60px`, `24px` at ≤ 639px (changed in T11 so new and restyled sections share one left edge; the original `min(1200px, …)` left new sections misaligned). Use it for new sections. Existing sections keep `.container`. |
 | `.h-section` | `padding-top: var(--h-section);` The last section before the footer also gets `padding-bottom: var(--h-section)`. |
 | `.h-label` | Mono label: `font: 500 var(--h-type-label)/1 var(--h-font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--h-muted);`. Text format: `[01] Use cases`. |
 | `.h-h2` | `font-family: var(--h-font-display); font-weight: var(--h-weight-display); letter-spacing: var(--h-track-display); font-size: var(--h-type-h2); line-height: 1.05; text-wrap: balance; margin-top: 14px;` |
