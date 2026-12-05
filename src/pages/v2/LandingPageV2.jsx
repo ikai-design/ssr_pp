@@ -20,6 +20,7 @@ import { V2_FAQ_ITEMS } from '../../content/v2Faq';
 import { HomeHero } from './home/HomeHero';
 import { FreeForever } from './home/FreeForever';
 import { CompareSection } from './home/CompareSection';
+import { LazyVideo } from './home/LazyVideo';
 import { ContentRow } from './ContentRow';
 import { V2_ASSETS } from './v2Assets';
 import '../../App.css';
@@ -46,20 +47,17 @@ const USE_CASES = [
   {
     title: 'Client handoff',
     body: 'Show a client where to update a website, CMS, or browser-based project.',
-    mediaSrc: V2_ASSETS.useCases.clientHandoff,
-    mediaType: 'video',
+    media: V2_ASSETS.home.useCases.clientHandoff,
   },
   {
     title: 'Product walkthrough',
     body: 'Explain a new feature or core user flow without scheduling another call.',
-    mediaSrc: V2_ASSETS.useCases.productWalkthrough,
-    mediaType: 'video',
+    media: V2_ASSETS.home.useCases.productWalkthrough,
   },
   {
     title: 'Bug or support repro',
     body: 'Show the exact clicks and context behind an issue.',
-    mediaSrc: V2_ASSETS.useCases.bugSupportRepro,
-    mediaType: 'video',
+    media: V2_ASSETS.home.useCases.bugSupportRepro,
   },
 ];
 
@@ -146,97 +144,6 @@ const COMPARE_LINKS = [
 ];
 
 const VALIDATION_FAQ_ITEMS = V2_FAQ_ITEMS;
-
-function RealMedia({
-  src,
-  alt,
-  type = 'video',
-  aspectRatio = '16 / 10',
-  className = '',
-  playOnHover = false,
-}) {
-  const [failed, setFailed] = useState(false);
-  const videoRef = useRef(null);
-  const shouldPlayOnHover = playOnHover && type === 'video';
-
-  useEffect(() => {
-    if (!src || failed || type !== 'video' || shouldPlayOnHover) return undefined;
-    const video = videoRef.current;
-    if (!video) return undefined;
-
-    let cancelled = false;
-    const startVideo = () => {
-      if (cancelled) return;
-      video.muted = true;
-      const playPromise = video.play();
-      if (playPromise?.catch) {
-        playPromise.catch(() => {});
-      }
-    };
-
-    startVideo();
-    video.addEventListener('canplay', startVideo, { once: true });
-
-    return () => {
-      cancelled = true;
-      video.removeEventListener('canplay', startVideo);
-    };
-  }, [failed, shouldPlayOnHover, src, type]);
-
-  if (!src || failed) return null;
-
-  const playVideo = () => {
-    if (!shouldPlayOnHover) return;
-    const video = videoRef.current;
-    if (!video) return;
-
-    const playPromise = video.play();
-    if (playPromise?.catch) {
-      playPromise.catch(() => {});
-    }
-  };
-
-  const pauseVideo = () => {
-    if (!shouldPlayOnHover) return;
-    const video = videoRef.current;
-    if (!video) return;
-
-    video.pause();
-    if (video.readyState >= 1) {
-      video.currentTime = 0;
-    }
-  };
-
-  return (
-    <div
-      className={`v2-real-media${className ? ` ${className}` : ''}`}
-      style={{ aspectRatio }}
-      role={shouldPlayOnHover ? 'group' : undefined}
-      tabIndex={shouldPlayOnHover ? 0 : undefined}
-      onMouseEnter={shouldPlayOnHover ? playVideo : undefined}
-      onMouseLeave={shouldPlayOnHover ? pauseVideo : undefined}
-      onFocus={shouldPlayOnHover ? playVideo : undefined}
-      onBlur={shouldPlayOnHover ? pauseVideo : undefined}
-      aria-label={shouldPlayOnHover ? `${alt} video preview` : undefined}
-    >
-      {type === 'image' ? (
-        <img src={src} alt={alt} loading="lazy" decoding="async" onError={() => setFailed(true)} />
-      ) : (
-        <video
-          ref={videoRef}
-          src={src}
-          aria-label={alt}
-          autoPlay={!shouldPlayOnHover}
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          onError={() => setFailed(true)}
-        />
-      )}
-    </div>
-  );
-}
 
 function FAQItem({ question, answer, isOpen, onToggle }) {
   const panelId = useId();
@@ -493,7 +400,7 @@ export default function LandingPageV2() {
             <div className="v2-use-cases__layout">
               <ScrollReveal className="v2-use-cases__copy-panel">
                 <div className="v2-section-header v2-use-cases__statement">
-                  <p className="v2-section-label">Use cases</p>
+                  <p className="h-label">[01] Use cases</p>
                   <h2 className="heading-2">Built for browser-based work.</h2>
                   <p className="v2-body-text v2-use-cases__intro">
                     Clear walkthroughs for common browser workflows.
@@ -522,16 +429,13 @@ export default function LandingPageV2() {
                 </div>
               </ScrollReveal>
               <ScrollReveal delayMs={120} className="v2-use-cases__showcase">
-                <div
-                  key={activeUseCaseIndex}
-                  className="v2-content-row__visual v2-use-cases__showcase-visual"
-                >
-                  <RealMedia
-                    src={USE_CASES[activeUseCaseIndex].mediaSrc}
-                    alt={`${USE_CASES[activeUseCaseIndex].title} walkthrough example`}
-                    type={USE_CASES[activeUseCaseIndex].mediaType}
-                    className="v2-content-row__media"
+                <div key={activeUseCaseIndex} className="v2-use-cases__showcase-visual">
+                  <LazyVideo
+                    src={USE_CASES[activeUseCaseIndex].media.src}
+                    poster={USE_CASES[activeUseCaseIndex].media.poster}
+                    label={`${USE_CASES[activeUseCaseIndex].title} walkthrough example`}
                     aspectRatio="16 / 10"
+                    active
                   />
                 </div>
               </ScrollReveal>

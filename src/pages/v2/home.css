@@ -811,3 +811,30 @@
   .app-wrapper--home .h-tab { flex: none; padding: 9px 12px; }
   .app-wrapper--home .h-panel__caption { left: 10px; bottom: 10px; font-size: 12px; padding: 6px 10px; }
 }
+
+/* ── Use cases (T7) ─────────────────────────────────────────── */
+.app-wrapper--home .v2-use-cases { border-top: 0; padding: var(--h-section) 0 0; }
+.app-wrapper--home .v2-use-cases__list { border-top-color: var(--h-line); }
+.app-wrapper--home .v2-use-case-item {
+  border-bottom-color: var(--h-line);
+  border-left: 3px solid transparent;
+  padding-left: 16px;
+  transition: border-color 0.25s var(--h-ease);
+}
+.app-wrapper--home .v2-use-case-item--active { border-left-color: var(--h-zoom); }
+.app-wrapper--home .v2-use-case-item__title { font-family: var(--h-font-display); letter-spacing: -0.02em; }
+.app-wrapper--home .v2-use-case-item:focus-visible { outline: 2px solid var(--h-ink); outline-offset: 3px; }
+.app-wrapper--home .v2-use-cases__showcase {
+  padding: 10px;
+  background: var(--h-surface);
+  border: 1px solid var(--h-line);
+  border-radius: var(--h-r-lg);
+  box-shadow: var(--h-shadow-frame);
+}
+.app-wrapper--home .v2-use-cases__showcase-visual {
+  background: var(--h-surface-soft);
+  border-radius: 14px;
+}
+.app-wrapper--home .v2-use-cases__showcase-visual .h-video { height: 100%; background: var(--h-surface-soft); }
+.app-wrapper--home .v2-use-cases__showcase-visual video,
+.app-wrapper--home .v2-use-cases__showcase-visual img { object-fit: contain; border-radius: 14px; }
