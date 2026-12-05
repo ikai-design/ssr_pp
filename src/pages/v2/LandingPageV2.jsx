@@ -6,6 +6,8 @@ import {
   PRIVACY_POLICY_URL,
   TERMS_URL,
   TALLY_FEEDBACK_URL,
+  SUPPORT_MAILTO,
+  SUPPORT_MAILTO_TITLE,
   SITE_HOME_URL,
   SITE_PUBLIC_ORIGIN,
   LEGAL_ENTITY_PLACEHOLDER,
@@ -687,33 +689,75 @@ export default function LandingPageV2() {
         </section>
       </main>
 
-      <footer className="app-footer">
-        <div className="container footer-content">
-          <Link to={V2_PATH} className="logo">
-            <svg width="20" height="20" viewBox="87 75 473 499" className="logo-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-              <path d="M297.149 75C435.041 75 560 186.705 560 324.5C560 462.295 435.041 574 297.149 574C159.257 574 87 462.295 87 324.5C87 186.705 159.257 75 297.149 75Z" fill="currentColor"/>
-              <rect x="235" y="249" width="56" height="151" rx="28" fill="white"/>
-              <rect x="355" y="249" width="56" height="151" rx="28" fill="white"/>
-            </svg>
-            <span className="logo-text">Simple Screen Recorder</span>
-          </Link>
-          <div className="footer-links">
-            <a href="/loom-alternative/">Loom alternative</a>
-            <a href="/screen-studio-alternative/">Screen Studio alternative</a>
-            <a href="/cap-alternative/">Cap alternative</a>
-            <a href="/blog/">Blog</a>
-            <a href={CHROME_WEB_STORE_URL} target="_blank" rel="noreferrer">
-              Chrome Web Store
-            </a>
-            <a href={TALLY_FEEDBACK_URL} target="_blank" rel="noreferrer">
-              Give feedback
-            </a>
-            <Link to={PRIVACY_POLICY_URL}>Privacy</Link>
-            <Link to={TERMS_URL}>Terms</Link>
+      <footer className="app-footer h-footer">
+        <div className="h-container">
+          <div className="h-footer__grid">
+            <div className="h-footer__brand">
+              <Link to={V2_PATH} className="logo">
+                <svg width="20" height="20" viewBox="87 75 473 499" className="logo-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M297.149 75C435.041 75 560 186.705 560 324.5C560 462.295 435.041 574 297.149 574C159.257 574 87 462.295 87 324.5C87 186.705 159.257 75 297.149 75Z" fill="currentColor"/>
+                  <rect x="235" y="249" width="56" height="151" rx="28" fill="white"/>
+                  <rect x="355" y="249" width="56" height="151" rx="28" fill="white"/>
+                </svg>
+                <span className="logo-text">Simple Screen Recorder</span>
+              </Link>
+              <p className="h-footer__tag">Independent Craft Product.</p>
+            </div>
+            <div>
+              <p className="h-label">Product</p>
+              <nav aria-label="Product">
+                <ul>
+                  <li><a href="#use-cases">Use cases</a></li>
+                  <li><a href="#features">Features</a></li>
+                  <li>
+                    <a href={CHROME_WEB_STORE_URL} target="_blank" rel="noreferrer">
+                      Chrome Web Store
+                    </a>
+                  </li>
+                </ul>
+              </nav>
+            </div>
+            <div>
+              <p className="h-label">Compare</p>
+              <nav aria-label="Compare">
+                <ul>
+                  <li><a href="/loom-alternative/">Loom alternative</a></li>
+                  <li><a href="/screen-studio-alternative/">Screen Studio alternative</a></li>
+                  <li><a href="/cap-alternative/">Cap alternative</a></li>
+                  <li><a href="/free-chrome-extension/">Free Chrome screen recorder</a></li>
+                </ul>
+              </nav>
+            </div>
+            <div>
+              <p className="h-label">Resources</p>
+              <nav aria-label="Resources">
+                <ul>
+                  <li><a href="/blog/">Blog</a></li>
+                  <li>
+                    <a href={TALLY_FEEDBACK_URL} target="_blank" rel="noreferrer">
+                      Give feedback
+                    </a>
+                  </li>
+                  <li>
+                    <a href={SUPPORT_MAILTO} title={SUPPORT_MAILTO_TITLE}>
+                      Contact
+                    </a>
+                  </li>
+                </ul>
+              </nav>
+            </div>
+            <div>
+              <p className="h-label">Legal</p>
+              <nav aria-label="Legal">
+                <ul>
+                  <li><Link to={PRIVACY_POLICY_URL}>Privacy</Link></li>
+                  <li><Link to={TERMS_URL}>Terms</Link></li>
+                </ul>
+              </nav>
+            </div>
           </div>
-          <div className="footer-copyright">
+          <div className="h-footer__bottom">
             <span>© 2026 Simple Screen Recorder. All rights reserved.</span>
-            <span>Independent Craft Product.</span>
           </div>
         </div>
       </footer>
