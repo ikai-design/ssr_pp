@@ -2,6 +2,7 @@ import { ArrowRight, ZoomIn } from 'lucide-react';
 import { CHROME_WEB_STORE_URL } from '../../../config';
 import { ChromeIcon } from './ChromeIcon';
 import { ProofLine } from './ProofLine';
+import { HeroDemoTabs } from './HeroDemoTabs';
 
 /** Homepage hero (SPEC §5.3). H1 and subhead text must stay identical (SEO). */
 export function HomeHero() {
@@ -43,8 +44,7 @@ export function HomeHero() {
         </div>
         <ProofLine />
         <p className="h-hero__platforms">Works on Windows, macOS, Linux and ChromeOS</p>
-        {/* T6: <HeroDemoTabs /> replaces this placeholder */}
-        <div className="h-stage" />
+        <HeroDemoTabs />
       </div>
     </section>
   );
