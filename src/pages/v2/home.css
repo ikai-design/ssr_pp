@@ -86,9 +86,17 @@
 }
 
 /* ── 2.3 Shared primitives ──────────────────────────────────── */
+/* Same edges as the existing v2 .container (60px gutters, 24px on small screens),
+   so new and restyled sections line up. */
 .app-wrapper--home .h-container {
-  width: min(var(--h-container), 100% - 48px);
-  margin-inline: auto;
+  padding-left: max(60px, env(safe-area-inset-left));
+  padding-right: max(60px, env(safe-area-inset-right));
+}
+@media (max-width: 639px) {
+  .app-wrapper--home .h-container {
+    padding-left: max(24px, env(safe-area-inset-left));
+    padding-right: max(24px, env(safe-area-inset-right));
+  }
 }
 
 .app-wrapper--home .h-section { padding-top: var(--h-section); }
@@ -470,4 +478,110 @@
 .app-wrapper--home .h-free__list--not li { color: var(--h-muted); }
 @media (max-width: 900px) {
   .app-wrapper--home .h-free { grid-template-columns: 1fr; gap: 28px; }
+}
+
+/* ── Compare (SPEC §5.8, T11) ───────────────────────────────── */
+.app-wrapper--home .h-compare { position: relative; margin-top: 40px; border-radius: var(--h-r-lg); } /* relative: contains the visually-hidden Yes/No spans so they cannot widen the page */
+.app-wrapper--home .h-compare table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--h-surface);
+  border: 1px solid var(--h-line);
+  border-radius: var(--h-r-lg);
+  overflow: hidden;
+}
+.app-wrapper--home .h-compare th,
+.app-wrapper--home .h-compare td {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--h-line);
+  font-size: 15px;
+  text-align: left;
+  vertical-align: middle;
+  color: var(--h-ink);
+}
+.app-wrapper--home .h-compare tbody tr:last-child > * { border-bottom: 0; }
+.app-wrapper--home .h-compare tbody th { font-weight: 500; }
+.app-wrapper--home .h-compare td svg { display: block; color: var(--h-ink); }
+.app-wrapper--home .h-compare thead th { vertical-align: bottom; }
+.app-wrapper--home .h-compare__name {
+  display: block;
+  font-family: var(--h-font-display);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+.app-wrapper--home .h-compare__note {
+  display: block;
+  margin-top: 2px;
+  font: 500 var(--h-type-label)/1.4 var(--h-font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--h-muted);
+}
+.app-wrapper--home .h-compare .is-brand { background: var(--h-zoom-soft); }
+.app-wrapper--home .h-compare thead th.is-brand { box-shadow: inset 0 3px 0 var(--h-zoom); }
+.app-wrapper--home .h-compare__source {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--h-muted);
+}
+.app-wrapper--home .h-compare-links {
+  list-style: none;
+  margin: 40px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--h-gap);
+}
+.app-wrapper--home .h-compare-link {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  padding: 20px;
+  text-decoration: none;
+  color: var(--h-ink);
+  transition: border-color 0.18s var(--h-ease);
+}
+.app-wrapper--home .h-compare-link:hover { border-color: var(--h-ink); }
+.app-wrapper--home .h-compare-link__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 16px;
+}
+.app-wrapper--home .h-compare-link__body { font-size: 14px; color: var(--h-muted); line-height: 1.5; }
+@media (max-width: 960px) {
+  .app-wrapper--home .h-compare-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .app-wrapper--home .h-compare { overflow-x: auto; }
+  /* overflow must be visible here, or the table becomes the scroller and sticky stops working */
+  .app-wrapper--home .h-compare table { min-width: 720px; overflow: visible; }
+  .app-wrapper--home .h-compare tbody th,
+  .app-wrapper--home .h-compare thead td {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--h-surface);
+    box-shadow: inset -1px 0 0 var(--h-line);
+  }
+}
+@media (max-width: 600px) {
+  .app-wrapper--home .h-compare-links { grid-template-columns: 1fr; }
+}
+
+/* ── About (T13) ────────────────────────────────────────────── */
+.app-wrapper--home .h-about .v2-about {
+  margin-top: 0;
+  max-width: 52rem;
+  gap: 24px;
+  padding: 32px;
+}
+.app-wrapper--home .h-about .v2-about__avatar { border-radius: 18px; }
+.app-wrapper--home .h-about__label { margin: 0 0 12px; }
+@media (max-width: 600px) {
+  .app-wrapper--home .h-about .v2-about { flex-direction: column; padding: 24px; }
 }

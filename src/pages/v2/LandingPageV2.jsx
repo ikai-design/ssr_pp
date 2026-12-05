@@ -17,6 +17,7 @@ import { buildLandingJsonLd } from '../../seo/landingJsonLd';
 import { V2_FAQ_ITEMS } from '../../content/v2Faq';
 import { HomeHero } from './home/HomeHero';
 import { FreeForever } from './home/FreeForever';
+import { CompareSection } from './home/CompareSection';
 import { ContentRow } from './ContentRow';
 import { V2_ASSETS } from './v2Assets';
 import '../../App.css';
@@ -583,65 +584,7 @@ export default function LandingPageV2() {
 
         <FreeForever />
 
-        <section id="compare" className="v2-compare">
-          <div className="container">
-            <ScrollReveal>
-              <div className="v2-section-header">
-                <p className="v2-section-label">Compare</p>
-                <h2 className="heading-2">Choosing a screen recorder?</h2>
-                <p className="v2-body-text v2-compare__intro">
-                  Honest comparisons with the tools people usually look at, including when they are the better choice.
-                </p>
-              </div>
-            </ScrollReveal>
-            <ul className="v2-compare-grid">
-              {COMPARE_LINKS.map(({ href, title, body }) => (
-                <li key={href}>
-                  <a href={href} className="v2-compare-card">
-                    <span className="v2-compare-card__title">
-                      {title}
-                      <ArrowRight size={16} aria-hidden />
-                    </span>
-                    <span className="v2-body-text">{body}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-
-            <ScrollReveal>
-              <div className="v2-about" id="about">
-                <img
-                  src="/author-avatar.jpg"
-                  alt="Eugene Voroniuk"
-                  className="v2-about__avatar"
-                  width="72"
-                  height="72"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <div>
-                  <p className="v2-section-label">Who makes it</p>
-                  <p className="v2-about__text">
-                    Simple Screen Recorder is built by Eugene Voroniuk, an independent product designer in Amsterdam,
-                    and published by {LEGAL_ENTITY_PLACEHOLDER}. It started as a tool for recording his own browser
-                    demos and is shaped by feedback from the people who use it.
-                  </p>
-                  <p className="v2-about__links">
-                    <a href="https://www.linkedin.com/in/eugene-voroniuk/" target="_blank" rel="noreferrer" className="v2-text-link">
-                      LinkedIn
-                    </a>
-                    <a href="/blog/" className="v2-text-link">
-                      Blog
-                    </a>
-                    <a href={TALLY_FEEDBACK_URL} target="_blank" rel="noreferrer" className="v2-text-link">
-                      Send feedback
-                    </a>
-                  </p>
-                </div>
-              </div>
-            </ScrollReveal>
-          </div>
-        </section>
+        <CompareSection links={COMPARE_LINKS} />
 
         <section id="privacy" className="h-section h-privacy">
           <div className="container">
@@ -664,6 +607,43 @@ export default function LandingPageV2() {
                 }
                 visual={<PrivacyAnimation />}
               />
+            </ScrollReveal>
+          </div>
+        </section>
+
+        <section id="about" className="h-section h-about">
+          <div className="container">
+            <ScrollReveal>
+              <div className="v2-about h-card">
+                <img
+                  src="/author-avatar.jpg"
+                  alt="Eugene Voroniuk"
+                  className="v2-about__avatar"
+                  width="72"
+                  height="72"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div>
+                  <h2 className="h-label h-about__label"><span aria-hidden="true">[07] </span>Who makes it</h2>
+                  <p className="v2-about__text">
+                    Simple Screen Recorder is built by Eugene Voroniuk, an independent product designer in Amsterdam,
+                    and published by {LEGAL_ENTITY_PLACEHOLDER}. It started as a tool for recording his own browser
+                    demos and is shaped by feedback from the people who use it.
+                  </p>
+                  <p className="v2-about__links">
+                    <a href="https://www.linkedin.com/in/eugene-voroniuk/" target="_blank" rel="noreferrer" className="v2-text-link">
+                      LinkedIn
+                    </a>
+                    <a href="/blog/" className="v2-text-link">
+                      Blog
+                    </a>
+                    <a href={TALLY_FEEDBACK_URL} target="_blank" rel="noreferrer" className="v2-text-link">
+                      Send feedback
+                    </a>
+                  </p>
+                </div>
+              </div>
             </ScrollReveal>
           </div>
         </section>
