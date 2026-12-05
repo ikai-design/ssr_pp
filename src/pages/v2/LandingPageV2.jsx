@@ -653,12 +653,12 @@ export default function LandingPageV2() {
             <div className="v2-faq-layout">
               <ScrollReveal>
                 <aside className="v2-faq-promo">
-                  <p className="v2-section-label v2-faq-promo__label">FAQ</p>
+                  <p className="h-label v2-faq-promo__label">[08] FAQ</p>
                   <h2 className="v2-faq-promo__title">Common questions</h2>
                   <div className="v2-faq-promo__actions">
                     <a
                       href={CHROME_WEB_STORE_URL}
-                      className="btn btn-primary v2-faq-promo__cta"
+                      className="h-btn h-btn--primary v2-faq-promo__cta"
                       target="_blank"
                       rel="noreferrer"
                       data-analytics-id="faq-add-to-chrome"

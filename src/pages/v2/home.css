@@ -585,3 +585,61 @@
 @media (max-width: 600px) {
   .app-wrapper--home .h-about .v2-about { flex-direction: column; padding: 24px; }
 }
+
+/* ── FAQ (T14) ──────────────────────────────────────────────── */
+.app-wrapper--home .v2-faq { background: transparent; padding: var(--h-section) 0; }
+.app-wrapper--home .v2-faq-promo {
+  background: var(--h-surface);
+  color: var(--h-ink);
+  border: 1px solid var(--h-line);
+  border-radius: var(--h-r-lg);
+  box-shadow: none;
+  position: relative;
+  overflow: hidden;
+}
+.app-wrapper--home .v2-faq-promo::after {
+  /* grid paper corner, same motif as the hero */
+  content: '';
+  position: absolute;
+  inset: 40% 0 0 0;
+  background: var(--h-grid);
+  -webkit-mask-image: linear-gradient(to top, #000, transparent);
+  mask-image: linear-gradient(to top, #000, transparent);
+  pointer-events: none;
+}
+.app-wrapper--home .v2-faq-promo > * { position: relative; z-index: 1; }
+.app-wrapper--home .v2-faq-promo__label { color: var(--h-muted); }
+.app-wrapper--home .v2-faq-promo__label::before { display: none; }
+.app-wrapper--home .v2-faq-promo .v2-faq-promo__title {
+  color: var(--h-ink);
+  font-family: var(--h-font-display);
+  font-weight: var(--h-weight-display);
+  letter-spacing: var(--h-track-display);
+  font-size: var(--h-type-h2);
+  line-height: 1.05;
+  margin-top: 14px;
+}
+.app-wrapper--home .v2-faq-accordion { gap: 8px; }
+.app-wrapper--home .v2-faq-accordion .faq-item {
+  background: var(--h-surface);
+  border: 1px solid var(--h-line);
+  border-radius: var(--h-r-md);
+  box-shadow: none;
+  padding: 0 20px;
+}
+.app-wrapper--home .v2-faq-accordion .faq-item--open { border-color: var(--h-ink); box-shadow: none; }
+.app-wrapper--home .v2-faq-accordion .faq-question {
+  min-height: 56px;
+  font-family: var(--h-font-display);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--h-ink);
+}
+.app-wrapper--home .v2-faq-accordion .faq-question:focus-visible {
+  outline: 2px solid var(--h-ink);
+  outline-offset: 3px;
+}
+.app-wrapper--home .v2-faq-accordion .faq-icon { flex: none; transition: transform 0.3s var(--h-ease); }
+.app-wrapper--home .v2-faq-accordion .faq-item--open .faq-icon { transform: rotate(180deg); }
+.app-wrapper--home .v2-faq-accordion .faq-answer p { color: var(--h-muted); }
