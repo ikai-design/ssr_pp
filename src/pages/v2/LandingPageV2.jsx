@@ -20,6 +20,7 @@ import { V2_FAQ_ITEMS } from '../../content/v2Faq';
 import { HomeHero } from './home/HomeHero';
 import { FreeForever } from './home/FreeForever';
 import { FeatureBento } from './home/FeatureBento';
+import { ClosingCta } from './home/ClosingCta';
 import { CompareSection } from './home/CompareSection';
 import { LazyVideo } from './home/LazyVideo';
 import { ContentRow } from './ContentRow';
@@ -538,6 +539,8 @@ export default function LandingPageV2() {
             </div>
           </div>
         </section>
+
+        <ClosingCta />
       </main>
 
       <footer className="app-footer h-footer">

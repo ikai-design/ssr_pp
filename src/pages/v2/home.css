@@ -986,3 +986,51 @@
   .app-wrapper--home .h-bento__mid,
   .app-wrapper--home .h-bento__sm:last-child { grid-column: auto; }
 }
+
+/* ---------- Closing CTA (T16, SPEC §5.10) ---------- */
+/* The FAQ above already ends with --h-section of padding, so no extra top padding here. */
+.app-wrapper--home .h-closing-section { padding-top: 0; padding-bottom: var(--h-section); }
+.app-wrapper--home .h-closing {
+  background: var(--h-ink);
+  color: #fff;
+  border-radius: var(--h-r-xl);
+  padding: clamp(40px, 7vw, 96px) 24px;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  isolation: isolate;
+}
+.app-wrapper--home .h-closing::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: center;
+  pointer-events: none;
+}
+.app-wrapper--home .h-closing .h-h2 {
+  color: #fff;
+  max-width: 18ch;
+  margin: 0 auto 32px;
+}
+.app-wrapper--home .h-closing .h-h2 mark { color: var(--h-ink); }
+.app-wrapper--home .h-btn--zoom {
+  background: var(--h-zoom);
+  color: var(--h-ink);
+  box-shadow: 0 4px 0 #b39500, 0 10px 24px rgb(0 0 0 / 0.3);
+}
+.app-wrapper--home .h-btn--zoom:hover { transform: translateY(-1px); }
+.app-wrapper--home .h-btn--zoom:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #b39500;
+}
+.app-wrapper--home .h-closing :focus-visible { outline-color: #fff; }
+.app-wrapper--home .h-closing .h-proof { color: rgb(255 255 255 / 0.72); }
+.app-wrapper--home .h-closing .h-proof__rating { color: #fff; }
+.app-wrapper--home .h-closing .h-proof__rating svg { stroke: var(--h-zoom); }
+.app-wrapper--home .h-closing .h-proof__check svg { color: #fff; }
+.app-wrapper--home .h-closing .h-proof__sep { background: rgb(255 255 255 / 0.3); }
