@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SSR homepage — direction prototype</title>
+<!-- PROTOTYPE ONLY. Not deployed (outside public/). Two directions: ?v=a (Jam energy) and ?v=b (Warm craft + Jam). -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<style>
+/* ───────────── Tokens ───────────── */
+:root {
+  --font-display: 'Instrument Sans', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-accent: 'Instrument Sans', system-ui, sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --space-section: 120px;
+  --container: 1200px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* A — Jam energy: cool paper + grid, zoom-yellow brand motif, pastel stickers */
+.v-a {
+  --bg: #f7f7f4;
+  --bg-pattern: linear-gradient(rgb(0 0 0 / 0.045) 1px, transparent 1px) 0 0 / 32px 32px,
+                linear-gradient(90deg, rgb(0 0 0 / 0.045) 1px, transparent 1px) 0 0 / 32px 32px;
+  --surface: #ffffff;
+  --surface-soft: #efefea;
+  --ink: #121212;
+  --muted: #5b5b57;          /* 6.6:1 on bg */
+  --line: #e3e3dc;
+  --accent: #ffd60a;          /* zoom highlight (bg only, ink text on top) */
+  --accent-ink: #121212;
+  --record: #e5372b;
+  --chip-bg: #ffd60a;
+  --chip-ink: #121212;
+  --sticker-1: #c9ccff;
+  --sticker-2: #c8f2d3;
+  --sticker-3: #ffd9c2;
+  --sticker-4: #fff1a8;
+  --cta-bg: #121212;
+  --cta-ink: #ffffff;
+  --cta-edge: #000000;
+  --free-bg: #fff1a8;
+  --h-weight: 650;
+  --h-track: -0.045em;
+}
+
+/* B — Warm craft + Jam: warm paper, terracotta, one italic serif accent */
+.v-b {
+  --bg: #f5f1e8;
+  --bg-pattern: radial-gradient(rgb(60 40 20 / 0.07) 1px, transparent 1px) 0 0 / 22px 22px;
+  --surface: #fffdf8;
+  --surface-soft: #ece6da;
+  --ink: #1a1613;
+  --muted: #615a50;          /* 6.3:1 on bg */
+  --line: #e2dbcd;
+  --accent: #b55915;          /* large text / shapes only */
+  --accent-ink: #ffffff;
+  --record: #c2410c;
+  --chip-bg: #f9d9c2;
+  --chip-ink: #7a3a0c;        /* 6.0:1 on chip */
+  --sticker-1: #f3dcc8;
+  --sticker-2: #dde4cf;
+  --sticker-3: #f1e3b8;
+  --sticker-4: #e8d9ef;
+  --cta-bg: #1a1613;
+  --cta-ink: #fffdf8;
+  --cta-edge: #000000;
+  --free-bg: #ece6da;
+  --h-weight: 600;
+  --h-track: -0.04em;
+  --font-accent: 'Instrument Serif', Georgia, serif;
+}
+
+/* ───────────── Base ───────────── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+img, video { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+.container { width: min(var(--container), 100% - 48px); margin-inline: auto; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.mono-label {
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--muted);
+}
+
+/* ───────────── Variant switcher (prototype only) ───────────── */
+.switcher {
+  position: fixed; right: 16px; bottom: 16px; z-index: 100;
+  display: flex; gap: 4px; padding: 4px; background: #121212; border-radius: var(--radius-pill);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.2);
+}
+.switcher a { color: #fff; font: 500 13px var(--font-body); padding: 8px 14px; border-radius: var(--radius-pill); }
+.switcher a[aria-current="true"] { background: #fff; color: #121212; }
+.clean .switcher { display: none; }
+
+/* ───────────── Buttons ───────────── */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  font: 600 16px/1 var(--font-body); padding: 16px 22px; border-radius: 14px;
+  transition: transform .18s var(--ease-out), box-shadow .18s var(--ease-out);
+}
+.btn-primary {
+  background: var(--cta-bg); color: var(--cta-ink);
+  box-shadow: 0 1px 0 rgb(255 255 255 / .15) inset, 0 4px 0 var(--cta-edge), 0 10px 24px rgb(0 0 0 / .14);
+}
+.btn-primary:hover { transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--cta-edge); }
+.btn-ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+.btn-ghost:hover { border-color: var(--ink); }
+.btn svg { width: 18px; height: 18px; }
+
+/* ───────────── Nav ───────────── */
+.nav { position: sticky; top: 0; z-index: 50; padding: 14px 0; backdrop-filter: blur(10px); background: color-mix(in srgb, var(--bg) 82%, transparent); }
+.nav-inner { display: flex; align-items: center; gap: 32px; }
+.logo { display: flex; align-items: center; gap: 10px; font: 600 16px var(--font-display); letter-spacing: -0.02em; }
+.logo svg { width: 26px; height: 26px; color: var(--ink); }
+.nav-links { display: flex; gap: 28px; margin-inline: auto; font-size: 15px; color: var(--muted); }
+.nav-links a:hover { color: var(--ink); }
+.nav .btn { padding: 11px 16px; font-size: 14px; border-radius: 11px; box-shadow: 0 3px 0 var(--cta-edge); }
+@media (max-width: 860px) { .nav-links { display: none; } .nav-inner { justify-content: space-between; } }
+.nav .btn .long { display: inline; }
+@media (max-width: 480px) { .nav .btn .long { display: none; } .logo { font-size: 15px; } }
+.h1-chip, .nowrap, .nav .btn { white-space: nowrap; }
+@media (max-width: 480px) { .hero h1 { font-size: 2.3rem; } .v-a .h1-chip { font-size: .92em; } }
+
+/* ───────────── Hero ───────────── */
+.hero { position: relative; padding: 72px 0 40px; text-align: center; }
+.hero::before { content: ""; position: absolute; inset: 0 0 30% 0; background: var(--bg-pattern); -webkit-mask: radial-gradient(ellipse 70% 80% at 50% 0%, #000 30%, transparent 75%); mask: radial-gradient(ellipse 70% 80% at 50% 0%, #000 30%, transparent 75%); pointer-events: none; }
+.hero > .container { position: relative; }
+.pill {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 8px; border-radius: var(--radius-pill);
+  background: var(--surface); border: 1px solid var(--line); font-size: 13px; color: var(--muted);
+}
+.pill b { font-weight: 600; color: var(--ink); background: var(--surface-soft); padding: 3px 8px; border-radius: var(--radius-pill); font-size: 12px; }
+.rec-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--record); box-shadow: 0 0 0 4px color-mix(in srgb, var(--record) 18%, transparent); }
+
+.hero h1 {
+  font-family: var(--font-display); font-weight: var(--h-weight); letter-spacing: var(--h-track);
+  font-size: clamp(2.6rem, 1.2rem + 5.2vw, 5.4rem); line-height: 1.02;
+  max-width: 15ch; margin: 28px auto 0; text-wrap: balance;
+}
+/* Inline "zoom" chip inside the H1 — H1 text stays identical for SEO */
+.h1-chip {
+  display: inline-flex; align-items: center; gap: .14em; padding: 0 .2em 0 .14em; margin-right: .04em;
+  background: var(--chip-bg); color: var(--chip-ink); border-radius: .22em;
+  transform: rotate(-2deg); box-shadow: 0 .06em 0 rgb(0 0 0 / .12);
+}
+.h1-chip svg { width: .7em; height: .7em; flex: none; }
+.v-b .h1-chip {
+  font-family: var(--font-accent); font-style: italic; font-weight: 400; letter-spacing: -0.02em;
+  background: none; color: var(--accent); transform: none; box-shadow: none; padding: 0; position: relative;
+}
+.v-b .h1-chip svg { display: none; }
+.v-b .h1-chip::after { /* hand-drawn zoom ring */
+  content: ""; position: absolute; inset: -.08em -.14em -.02em -.12em; border: 3px solid var(--accent);
+  border-radius: 50%; transform: rotate(-4deg); opacity: .55;
+}
+
+.hero .subhead { max-width: 40rem; margin: 24px auto 0; font-size: clamp(1.05rem, .95rem + .4vw, 1.25rem); color: var(--muted); text-wrap: pretty; }
+.hero-actions { display: flex; justify-content: center; gap: 12px; margin-top: 36px; flex-wrap: wrap; }
+
+.proof { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px 18px; margin-top: 22px; font-size: 14px; color: var(--muted); }
+.proof .stars { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); font-weight: 600; }
+.proof .stars svg { width: 15px; height: 15px; }
+.proof .sep { width: 4px; height: 4px; border-radius: 50%; background: var(--line); }
+.proof .check { display: inline-flex; align-items: center; gap: 6px; }
+.proof .check svg { width: 15px; height: 15px; color: var(--ink); }
+.platforms { margin-top: 10px; font-size: 13px; color: var(--muted); }
+
+/* ───────────── Demo stage with tabs ───────────── */
+.stage { position: relative; margin-top: 56px; }
+.tabs { display: inline-flex; gap: 4px; padding: 5px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-pill); box-shadow: 0 1px 2px rgb(0 0 0 / .04); }
+.tab {
+  display: inline-flex; align-items: center; gap: 8px; border: 0; background: none; cursor: pointer;
+  font: 500 14px var(--font-body); color: var(--muted); padding: 10px 16px; border-radius: var(--radius-pill);
+  position: relative; overflow: hidden;
+}
+.tab .n { font-family: var(--font-mono); font-size: 11px; opacity: .7; }
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"] { background: var(--ink); color: var(--bg); }
+.tab[aria-selected="true"] .n { opacity: .6; }
+.tab .progress { position: absolute; left: 12px; right: 12px; bottom: 4px; height: 2px; border-radius: 2px; background: color-mix(in srgb, var(--bg) 35%, transparent); transform-origin: left; transform: scaleX(0); }
+.tab[aria-selected="true"] .progress.run { animation: tabprog var(--tab-ms, 7000ms) linear forwards; }
+@keyframes tabprog { to { transform: scaleX(1); } }
+
+.frame {
+  position: relative; margin: 20px auto 0; max-width: 1080px; text-align: left;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 10px;
+  box-shadow: 0 30px 80px -20px rgb(0 0 0 / .18), 0 2px 6px rgb(0 0 0 / .04);
+}
+.frame-bar { display: flex; align-items: center; gap: 6px; padding: 4px 6px 10px; }
+.frame-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+.frame-bar span { margin-left: 12px; font-size: 12px; color: var(--muted); font-family: var(--font-mono); }
+.panel { aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: var(--surface-soft); position: relative; }
+.panel[hidden] { display: none; }
+.panel video, .panel img { width: 100%; height: 100%; object-fit: cover; }
+.panel-caption { position: absolute; left: 16px; bottom: 16px; padding: 8px 12px; border-radius: 10px; background: rgb(18 18 18 / .82); color: #fff; font-size: 13px; backdrop-filter: blur(6px); }
+
+/* Export panel (coded, no video yet) */
+.export-mock { display: grid; place-items: center; height: 100%; background: var(--bg-pattern), var(--surface-soft); }
+.export-card { width: min(420px, 86%); background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px; box-shadow: 0 20px 50px -18px rgb(0 0 0 / .2); }
+.export-card h3 { font: 600 17px var(--font-display); letter-spacing: -0.02em; }
+.export-card .row { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-top: 10px; }
+.export-card .row b { color: var(--ink); font-weight: 500; }
+.bar { height: 8px; border-radius: 8px; background: var(--surface-soft); margin-top: 18px; overflow: hidden; }
+.bar > i { display: block; height: 100%; width: 72%; border-radius: inherit; background: var(--ink); animation: exp 4s var(--ease-out) infinite; }
+@keyframes exp { from { width: 8%; } 80%, to { width: 100%; } }
+.export-card .done { margin-top: 14px; display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
+
+/* Stickers — Amie-style floating cards around the demo */
+.sticker {
+  position: absolute; z-index: 2; display: flex; align-items: center; gap: 8px;
+  padding: 10px 14px; border-radius: 14px; font: 600 14px var(--font-display); letter-spacing: -0.01em; color: #121212;
+  box-shadow: 0 10px 24px -8px rgb(0 0 0 / .22), 0 0 0 1px rgb(0 0 0 / .05);
+  animation: bob 6s ease-in-out infinite;
+}
+.sticker small { display: block; font: 500 12px var(--font-body); opacity: .7; }
+.sticker svg { width: 20px; height: 20px; flex: none; }
+.s1 { background: var(--sticker-4); left: -18px; top: 26%; transform: rotate(-6deg); }
+.s2 { background: var(--sticker-1); right: -26px; top: 14%; transform: rotate(5deg); animation-delay: -2s; }
+.s3 { background: var(--sticker-2); right: -10px; bottom: 16%; transform: rotate(-4deg); animation-delay: -4s; }
+.s4 { background: var(--sticker-3); left: 2%; bottom: -18px; transform: rotate(3deg); animation-delay: -1s; }
+@keyframes bob { 50% { translate: 0 -6px; } }
+@media (max-width: 1180px) { .s1 { left: 0; } .s2 { right: 0; } .s3 { right: 0; } }
+@media (max-width: 760px) { .sticker { display: none; } .tabs { display: flex; overflow-x: auto; max-width: 100%; scrollbar-width: none; } .tab { flex: none; padding: 9px 12px; } }
+
+/* ───────────── Section scaffolding ───────────── */
+.section { padding: var(--space-section) 0 0; }
+.section-head { max-width: 720px; }
+.section-head.center { margin-inline: auto; text-align: center; }
+.section-head h2 {
+  font-family: var(--font-display); font-weight: var(--h-weight); letter-spacing: var(--h-track);
+  font-size: clamp(2rem, 1.2rem + 2.8vw, 3.4rem); line-height: 1.05; margin-top: 14px; text-wrap: balance;
+}
+.section-head h2 em { font-style: normal; background: var(--chip-bg); color: var(--chip-ink); padding: 0 .12em; border-radius: .18em; }
+.v-b .section-head h2 em { font-family: var(--font-accent); font-style: italic; font-weight: 400; background: none; color: var(--accent); padding: 0; letter-spacing: -0.01em; }
+.section-head p { margin-top: 16px; color: var(--muted); font-size: 18px; }
+
+/* ───────────── Features bento ───────────── */
+.bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 48px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 26px; position: relative; overflow: hidden; }
+.card h3 { font: var(--h-weight) 21px/1.2 var(--font-display); letter-spacing: -0.025em; }
+.card p { color: var(--muted); font-size: 15px; margin-top: 8px; }
+.card .mono-label { display: block; margin-bottom: 14px; }
+.card-big { grid-column: span 4; grid-row: span 2; display: flex; flex-direction: column; }
+.card-big .media { margin-top: 22px; border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 9; background: var(--surface-soft); border: 1px solid var(--line); flex: 1; }
+.card-big .media video { width: 100%; height: 100%; object-fit: cover; }
+.card-mid { grid-column: span 2; }
+.card-sm { grid-column: span 2; padding: 22px; }
+.card-sm h3 { font-size: 17px; }
+.card-sm p { font-size: 14px; }
+
+.webcam-viz { margin-top: 18px; height: 110px; border-radius: 12px; background: var(--surface-soft); position: relative; }
+.webcam-viz i { position: absolute; right: 14px; bottom: 14px; width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, var(--sticker-1), var(--sticker-3)); border: 3px solid var(--surface); box-shadow: 0 6px 16px rgb(0 0 0 / .15); }
+.webcam-viz b { position: absolute; left: 14px; top: 14px; right: 96px; height: 10px; border-radius: 6px; background: var(--line); }
+.webcam-viz b + b { top: 32px; right: 140px; }
+.ratios { display: flex; gap: 8px; margin-top: 18px; align-items: flex-end; height: 110px; }
+.ratios span { border: 1.5px solid var(--ink); border-radius: 6px; display: grid; place-items: center; font: 500 11px var(--font-mono); color: var(--muted); }
+.ratios span:nth-child(1) { width: 96px; height: 54px; background: var(--chip-bg); color: var(--chip-ink); border-color: transparent; }
+.ratios span:nth-child(2) { width: 40px; height: 72px; }
+.ratios span:nth-child(3) { width: 60px; height: 60px; }
+.ratios span:nth-child(4) { width: 72px; height: 54px; }
+.icon-dot { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--surface-soft); margin-bottom: 14px; }
+.icon-dot svg { width: 18px; height: 18px; }
+
+@media (max-width: 960px) {
+  .bento { grid-template-columns: repeat(2, 1fr); }
+  .card-big { grid-column: span 2; grid-row: auto; }
+  .card-mid, .card-sm { grid-column: span 1; }
+}
+@media (max-width: 600px) {
+  .bento { grid-template-columns: 1fr; }
+  .card-big, .card-mid, .card-sm { grid-column: span 1; }
+  :root { --space-section: 80px; }
+}
+
+/* ───────────── Free, forever ───────────── */
+.free { margin-top: 48px; background: var(--free-bg); border-radius: 32px; padding: clamp(28px, 5vw, 64px); display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 40px; align-items: start; position: relative; overflow: hidden; }
+.free .price { font: var(--h-weight) clamp(4rem, 3rem + 4vw, 7rem)/0.9 var(--font-display); letter-spacing: -0.06em; }
+.free .price small { font-size: .22em; letter-spacing: 0; font-weight: 500; color: var(--muted); margin-left: 6px; }
+.free .lead { margin-top: 14px; font-size: 16px; color: var(--muted); max-width: 28ch; }
+.free .btn { margin-top: 26px; }
+.free ul { list-style: none; display: grid; gap: 14px; }
+.free li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; }
+.free li svg { width: 20px; height: 20px; flex: none; margin-top: 2px; }
+.free h3 { font: 600 13px var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 18px; }
+.free .no li { color: var(--muted); }
+.free .no li span { text-decoration: line-through; text-decoration-thickness: 1.5px; }
+@media (max-width: 900px) { .free { grid-template-columns: 1fr; gap: 28px; } }
+
+footer.proto-end { padding: 120px 0 80px; text-align: center; color: var(--muted); font-size: 13px; font-family: var(--font-mono); }
+
+/* ───────────── Reduced motion ───────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body class="v-a">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z" fill="currentColor"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L20 20M10.5 7.5v6M7.5 10.5h6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M5 3l14 7-6 2-2 6z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chrome" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8.5h8.5M9 14l-4.3-7.4M15 14l-4.2 7.4" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 16l5-5 4 4 3-3 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.5v5l4-2.5z" fill="currentColor"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0014 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="#" class="logo">
+      <svg viewBox="87 75 473 499" aria-hidden="true"><path d="M297.149 75C435.041 75 560 186.705 560 324.5C560 462.295 435.041 574 297.149 574C159.257 574 87 462.295 87 324.5C87 186.705 159.257 75 297.149 75Z" fill="currentColor"/><rect x="235" y="249" width="56" height="151" rx="28" fill="#fff"/><rect x="355" y="249" width="56" height="151" rx="28" fill="#fff"/></svg>
+      Simple Screen Recorder
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#">Use cases</a><a href="#">How it works</a><a href="#features">Features</a><a href="#">Compare</a><a href="#">FAQ</a>
+    </nav>
+    <a href="#" class="btn btn-primary">Add to Chrome<span class="long">&nbsp;— free</span></a>
+  </div>
+</header>
+
+<main>
+  <!-- ─────────── HERO ─────────── -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container">
+      <span class="pill"><span class="rec-dot" aria-hidden="true"></span><b>New</b> Webcam overlay and 4K export</span>
+
+      <h1 id="hero-title">Free screen recorder for Chrome with <span class="nowrap"><span class="h1-chip"><svg aria-hidden="true"><use href="#i-zoom"/></svg>automatic zoom</span>.</span></h1>
+
+      <p class="subhead">Every click becomes a smooth zoom. Add your webcam, trim, and export an MP4 — no watermark, no account, nothing uploaded.</p>
+
+      <div class="hero-actions">
+        <a href="#" class="btn btn-primary"><svg aria-hidden="true"><use href="#i-chrome"/></svg>Add to Chrome — free</a>
+        <a href="#features" class="btn btn-ghost">See what it does<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+
+      <div class="proof">
+        <span class="stars"><svg aria-hidden="true"><use href="#i-star"/></svg>4.5 on Chrome Web Store</span>
+        <span class="sep" aria-hidden="true"></span>
+        <span class="check"><svg aria-hidden="true"><use href="#i-check"/></svg>No account</span>
+        <span class="check"><svg aria-hidden="true"><use href="#i-check"/></svg>No watermark</span>
+        <span class="check"><svg aria-hidden="true"><use href="#i-check"/></svg>Nothing uploaded</span>
+      </div>
+      <p class="platforms">Works on Windows, macOS, Linux and ChromeOS</p>
+
+      <div class="stage">
+        <div class="tabs" role="tablist" aria-label="Product demo">
+          <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true" tabindex="0"><span class="n">01</span>Record<span class="progress"></span></button>
+          <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><span class="n">02</span>Auto-zoom<span class="progress"></span></button>
+          <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1"><span class="n">03</span>Edit<span class="progress"></span></button>
+          <button class="tab" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1"><span class="n">04</span>Export<span class="progress"></span></button>
+        </div>
+
+        <div class="frame">
+          <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span id="frame-label">recording · tab</span></div>
+
+          <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+            <video muted loop playsinline preload="none" poster="posters/record.jpg" data-src="../../public/demo/Demo_hero_June2026_New.mp4_OG.mp4" aria-label="Recording a Chrome tab"></video>
+            <span class="panel-caption">Record a tab, window or screen</span>
+          </div>
+          <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+            <video muted loop playsinline preload="none" poster="posters/zoom.jpg" data-src="../../public/v2/compare/After.mp4" aria-label="Automatic zoom following each click"></video>
+            <span class="panel-caption">Every click becomes a zoom</span>
+          </div>
+          <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+            <video muted loop playsinline preload="none" poster="posters/edit.jpg" data-src="../../public/demo/Light_prod_demo_june_2026.mp4" aria-label="Editing background, frame and zoom blocks"></video>
+            <span class="panel-caption">Trim, frame, background, zoom blocks</span>
+          </div>
+          <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+            <div class="export-mock">
+              <div class="export-card">
+                <h3>Exporting walkthrough.mp4</h3>
+                <div class="row"><span>Resolution</span><b>1080p · 60 fps</b></div>
+                <div class="row"><span>Encoder</span><b>Hardware (H.264)</b></div>
+                <div class="bar" aria-hidden="true"><i></i></div>
+                <div class="done"><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg>Saved to Downloads — never uploaded</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sticker s1" aria-hidden="true"><svg><use href="#i-cursor"/></svg><span>Click<small>→ zoom 1.8×</small></span></div>
+        <div class="sticker s2" aria-hidden="true"><svg><use href="#i-film"/></svg><span>MP4<small>up to 4K</small></span></div>
+        <div class="sticker s3" aria-hidden="true"><svg><use href="#i-x"/></svg><span>No watermark<small>ever</small></span></div>
+        <div class="sticker s4" aria-hidden="true"><svg><use href="#i-folder"/></svg><span>Stays on your device</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── FEATURES BENTO ─────────── -->
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="mono-label">[03] Features</span>
+        <h2 id="features-title">Everything you need for a <em>clean</em> demo video.</h2>
+      </div>
+
+      <div class="bento">
+        <article class="card card-big">
+          <span class="mono-label">The main trick</span>
+          <h3>Auto zoom on clicks</h3>
+          <p>Every click becomes a smooth zoom. Each one is a block on the timeline you can move, resize, delete or add.</p>
+          <div class="media">
+            <video muted loop playsinline preload="none" poster="posters/zoom.jpg" data-src="../../public/v2/compare/After.mp4" data-inview aria-label="Auto zoom example"></video>
+          </div>
+        </article>
+        <article class="card card-mid">
+          <h3>Webcam overlay</h3>
+          <p>Your camera records as a separate track, so you can move, resize, reshape or hide it after recording.</p>
+          <div class="webcam-viz" aria-hidden="true"><b></b><b></b><i></i></div>
+        </article>
+        <article class="card card-mid">
+          <h3>Crop and aspect ratios</h3>
+          <p>Crop to what matters, or export as 16:9, 9:16, 1:1, 4:3 or 3:4.</p>
+          <div class="ratios" aria-hidden="true"><span>16:9</span><span>9:16</span><span>1:1</span><span>4:3</span></div>
+        </article>
+
+        <article class="card card-sm"><div class="icon-dot"><svg aria-hidden="true"><use href="#i-pause"/></svg></div><h3>Pause and resume</h3><p>Stop mid-take and continue the same recording.</p></article>
+        <article class="card card-sm"><div class="icon-dot"><svg aria-hidden="true"><use href="#i-image"/></svg></div><h3>Backgrounds and frames</h3><p>Gradients, colours or your own image, with a browser frame.</p></article>
+        <article class="card card-sm"><div class="icon-dot"><svg aria-hidden="true"><use href="#i-film"/></svg></div><h3>MP4 up to 4K</h3><p>Hardware-accelerated, processed on your computer.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── FREE, FOREVER ─────────── -->
+  <section class="section" id="free" aria-labelledby="free-title">
+    <div class="container">
+      <div class="section-head center">
+        <span class="mono-label">[05] Pricing</span>
+        <h2 id="free-title">Free. <em>Forever.</em> No catch.</h2>
+        <p>No trial, no plan to upgrade to, no watermark to pay off. An independent tool made by one product designer.</p>
+      </div>
+
+      <div class="free">
+        <div>
+          <div class="price">$0<small>/ forever</small></div>
+          <p class="lead">Install it, record, export. That's the whole deal.</p>
+          <a href="#" class="btn btn-primary"><svg aria-hidden="true"><use href="#i-chrome"/></svg>Add to Chrome — free</a>
+        </div>
+        <div>
+          <h3>What you get</h3>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Auto zoom on every click</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Webcam, mic and system audio</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Timeline editor and crop</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>MP4 export up to 4K</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>On-device recordings library</li>
+          </ul>
+        </div>
+        <div class="no">
+          <h3>What you won't get</h3>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-x"/></svg><span>Watermark</span></li>
+            <li><svg aria-hidden="true"><use href="#i-x"/></svg><span>Account or sign-up</span></li>
+            <li><svg aria-hidden="true"><use href="#i-x"/></svg><span>Cloud upload</span></li>
+            <li><svg aria-hidden="true"><use href="#i-x"/></svg><span>Paywall or "Pro" export</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="proto-end">— prototype ends here · hero, features, free-forever only —</footer>
+
+<nav class="switcher" aria-label="Prototype direction">
+  <a href="?v=a" data-v="a">A · Jam energy</a>
+  <a href="?v=b" data-v="b">B · Warm craft</a>
+</nav>
+
+<script>
+(() => {
+  const qs = new URLSearchParams(location.search);
+  const v = qs.get('v') === 'b' ? 'b' : 'a';
+  document.body.className = 'v-' + v + (qs.has('clean') ? ' clean' : '');
+  document.querySelectorAll('.switcher a').forEach(a => a.setAttribute('aria-current', String(a.dataset.v === v)));
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const TAB_MS = 7000;
+  document.documentElement.style.setProperty('--tab-ms', TAB_MS + 'ms');
+
+  const load = (video) => { if (video && !video.src && video.dataset.src) video.src = video.dataset.src; };
+  const play = (video) => { if (!video || reduce) return; load(video); video.play().catch(() => {}); };
+
+  // Tabs (ARIA tabs pattern + auto-advance unless reduced motion or user interacted)
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const labels = ['recording · tab', 'auto-zoom · on every click', 'editor · background & frame', 'export · on your device'];
+  let index = 0, timer = null, userTook = false, paused = false;
+
+  function select(i, focus) {
+    index = (i + tabs.length) % tabs.length;
+    tabs.forEach((t, k) => {
+      const on = k === index;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute('aria-controls'));
+      panel.hidden = !on;
+      const vid = panel.querySelector('video');
+      if (on) { play(vid); if (reduce) load(vid); } else if (vid) vid.pause();
+      const bar = t.querySelector('.progress');
+      bar.classList.remove('run'); void bar.offsetWidth;
+      if (on && !reduce && !userTook) bar.classList.add('run');
+    });
+    document.getElementById('frame-label').textContent = labels[index];
+    if (focus) tabs[index].focus();
+    schedule();
+  }
+  function schedule() {
+    clearTimeout(timer);
+    if (reduce || userTook || paused) return;
+    timer = setTimeout(() => select(index + 1), TAB_MS);
+  }
+  tabs.forEach((t, k) => {
+    t.addEventListener('click', () => { userTook = true; select(k); });
+    t.addEventListener('keydown', (e) => {
+      const map = { ArrowRight: 1, ArrowLeft: -1 };
+      if (e.key in map) { e.preventDefault(); userTook = true; select(index + map[e.key], true); }
+      if (e.key === 'Home') { e.preventDefault(); userTook = true; select(0, true); }
+      if (e.key === 'End') { e.preventDefault(); userTook = true; select(tabs.length - 1, true); }
+    });
+  });
+  const stage = document.querySelector('.stage');
+  stage.addEventListener('mouseenter', () => { paused = true; clearTimeout(timer); });
+  stage.addEventListener('mouseleave', () => { paused = false; schedule(); });
+
+  // Lazy in-view videos
+  const io = new IntersectionObserver((entries) => entries.forEach(({ isIntersecting, target }) => {
+    if (isIntersecting) play(target); else target.pause();
+  }), { rootMargin: '200px' });
+  document.querySelectorAll('video[data-inview]').forEach(v => io.observe(v));
+
+  select(0);
+})();
+</script>
+</body>
+</html>
