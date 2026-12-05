@@ -176,3 +176,17 @@
     transition: none !important;
   }
 }
+
+/* ── LazyVideo (SPEC §5.1) ──────────────────────────────────── */
+.app-wrapper--home .h-video {
+  position: relative;
+  overflow: hidden;
+  background: var(--h-surface-soft);
+}
+.app-wrapper--home .h-video video,
+.app-wrapper--home .h-video img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
