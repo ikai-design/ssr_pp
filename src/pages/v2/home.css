@@ -190,3 +190,57 @@
   object-fit: cover;
   display: block;
 }
+
+/* ── Header / nav (SPEC §5.2, T4) ───────────────────────────── */
+.app-wrapper--home .app-header {
+  background: color-mix(in srgb, var(--h-bg) 92%, transparent);
+  border-bottom-color: var(--h-line);
+}
+.app-wrapper--home .app-header.app-header--scrolled {
+  background: color-mix(in srgb, var(--h-bg) 82%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-color: var(--h-line);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.07);
+}
+.app-wrapper--home .app-header .logo-text {
+  white-space: nowrap;
+  font-family: var(--h-font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+@media (min-width: 992px) {
+  .app-wrapper--home .app-header.app-header--scrolled { width: min(1000px, calc(100% - 48px)); }
+}
+.app-wrapper--home .header-nav { color: var(--h-muted); }
+.app-wrapper--home .header-nav a:hover { color: var(--h-ink); }
+
+.app-wrapper--home .app-header .btn-header-cta {
+  min-height: 40px;
+  padding: 0 16px;
+  gap: 8px;
+  font-size: 14px;
+  border-radius: 11px;
+  box-shadow: 0 3px 0 #000;
+  white-space: nowrap;
+}
+.app-wrapper--home .app-header .btn-header-cta:hover {
+  background: var(--h-ink);
+  transform: translateY(-1px);
+}
+.app-wrapper--home .app-header .btn-header-cta:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #000;
+}
+
+.app-wrapper--home .mobile-nav-panel { background: var(--h-bg); }
+.app-wrapper--home .mobile-nav-cta {
+  background: var(--h-ink);
+  border-radius: var(--h-r-btn);
+  box-shadow: 0 3px 0 #000;
+}
+
+@media (max-width: 480px) {
+  .app-wrapper--home .h-hide-sm { display: none; }
+  .app-wrapper--home .app-header .btn-header-cta { padding: 0 12px; font-size: 13px; }
+}

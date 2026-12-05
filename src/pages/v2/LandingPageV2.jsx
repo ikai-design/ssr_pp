@@ -34,7 +34,7 @@ const HEADER_NAV_LINKS = [
   { href: '#use-cases', label: 'Use cases' },
   { href: '#how-it-works', label: 'How it works' },
   { href: '#features', label: 'Features' },
-  { href: '#privacy', label: 'Privacy' },
+  { href: '#compare', label: 'Compare' },
   { href: '#faq', label: 'FAQ' },
 ];
 
@@ -410,13 +410,15 @@ export default function LandingPageV2() {
           <div className="header-actions">
             <a
               href={CHROME_WEB_STORE_URL}
-              className="btn btn-primary btn-header-cta"
+              className="btn btn-primary btn-header-cta h-btn h-btn--primary"
               target="_blank"
               rel="noreferrer"
               tabIndex={headerNavTabIndex}
               data-analytics-id="header-add-to-chrome"
             >
-              Add to Chrome
+              <span>
+                Add to Chrome<span className="h-hide-sm"> — free</span>
+              </span>
               <ArrowRight className="btn-icon" size={16} aria-hidden />
             </a>
             <button
