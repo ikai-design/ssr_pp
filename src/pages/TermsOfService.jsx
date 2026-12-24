@@ -16,7 +16,7 @@ export default function TermsOfService() {
   return (
     <LegalDocumentLayout
       title="Terms of Service"
-      meta={`Effective date: ${LEGAL_EFFECTIVE_DATE} · Last updated: ${LEGAL_EFFECTIVE_DATE}`}
+      meta={`Effective date: ${LEGAL_EFFECTIVE_DATE} · Last updated: 24 December 2026`}
       canonicalHref={TERMS_PUBLIC_URL || undefined}
     >
       <section className="legal-section" aria-labelledby="t-accept">
@@ -45,6 +45,10 @@ export default function TermsOfService() {
           an account for the core Extension workflow as currently described; optional account features, if introduced,
           will be subject to supplemental terms.
         </p>
+        <p>
+          Requesting a Pro launch notification is optional. It does not create a paid subscription, authorize
+          a charge or upload a recording. Features, prices and availability may change before launch.
+        </p>
       </section>
 
       <section className="legal-section" aria-labelledby="t-license">
@@ -62,8 +66,8 @@ export default function TermsOfService() {
         <ul>
           <li>Use the Services in violation of law, regulation, or third-party rights.</li>
           <li>Record individuals or sensitive content without obtaining legally required consent or authority.</li>
-          <li>Reverse engineer, decompile, or attempt to extract source code from the Extension except where mandatory law
-            permits.</li>
+          <li>Reverse engineer, decompile, or attempt to extract source code from the Extension except as permitted
+            by applicable law or the relevant software license.</li>
           <li>Interfere with or disrupt the Services, circumvent technical limits, or probe systems without authorization.</li>
           <li>Use the Services to transmit malware, conduct unlawful surveillance, or harass others.</li>
           <li>Remove or alter proprietary notices or misrepresent affiliation with us.</li>
@@ -78,13 +82,19 @@ export default function TermsOfService() {
           jurisdictions where you and your subjects are located. We do not monitor your recordings and do not provide
           legal guidance. If you are unsure whether a recording is lawful, do not proceed without professional advice.
         </p>
+        <p>
+          Keep your own copies of important recordings. Closing or reloading the recorder can end a session.
+          The local library can remove older projects to stay within 20 recordings and 500 MiB of media.
+          Saving can fail if storage is low or a recording exceeds the limit. Export before leaving the editor.
+          Clearing browser data or removing the Extension can erase projects. We cannot recover local files.
+        </p>
       </section>
 
       <section className="legal-section" aria-labelledby="t-ip">
         <h2 id="t-ip">6. Intellectual property</h2>
         <p>
           The Services, including software, branding, and documentation, are owned by us or our licensors and protected
-          by intellectual property laws. Except for the limited license above, no rights are granted. You retain all
+          by intellectual property laws. Section 7 preserves third-party license rights. You retain all
           rights in content you create using the Extension, subject to third-party materials appearing in your captures.
         </p>
       </section>
@@ -92,9 +102,23 @@ export default function TermsOfService() {
       <section className="legal-section" aria-labelledby="t-thirdparty">
         <h2 id="t-thirdparty">7. Third-party software and services</h2>
         <p>
-          The Extension operates in Google Chrome and may rely on components such as FFmpeg.wasm for local transcoding.
-          Those components are subject to their own licenses. Your use of Chrome and the Chrome Web Store is subject to
-          Google&apos;s terms and policies. We are not responsible for third-party services.
+          The Extension uses FFmpeg.wasm for local media conversion. The bundled FFmpeg core includes
+          GPL-licensed codecs such as x264 and x265. The JavaScript wrapper is licensed separately under
+          the MIT License. See the{' '}
+          <a href="https://github.com/ffmpegwasm/ffmpeg.wasm/tree/71aa99d37c02a7b4c435275ca9ef50e612f6efa1">
+            upstream source and build scripts for @ffmpeg/core 0.12.10
+          </a>{' '}
+          and the <a href="https://ffmpeg.org/legal.html">FFmpeg licensing information</a>.
+        </p>
+        <p>
+          Each third-party component remains subject to its own license. Where these Terms conflict with
+          those licenses, the relevant license governs that component. Nothing in these Terms limits your
+          rights under those licenses to obtain source code, study, modify or redistribute covered software.
+          For source code inquiries, contact us using Section 15 and include your Extension version.
+        </p>
+        <p>
+          Your use of Chrome and the Chrome Web Store is subject to Google&apos;s terms and policies.
+          We are not responsible for third-party services.
         </p>
       </section>
 

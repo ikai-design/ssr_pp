@@ -16,7 +16,7 @@ export default function PrivacyPolicy() {
   return (
     <LegalDocumentLayout
       title="Privacy Policy"
-      meta={`Effective date: ${LEGAL_EFFECTIVE_DATE} · Last updated: ${LEGAL_EFFECTIVE_DATE}`}
+      meta={`Effective date: ${LEGAL_EFFECTIVE_DATE} · Last updated: 24 December 2026`}
       canonicalHref={PRIVACY_POLICY_PUBLIC_URL || undefined}
     >
       <section className="legal-section" aria-labelledby="p-intro">
@@ -68,11 +68,10 @@ export default function PrivacyPolicy() {
       <section className="legal-section" aria-labelledby="p-summary">
         <h2 id="p-summary">3. Plain-language summary (non-binding)</h2>
         <p>
-          The Extension is designed so that <strong>screen recordings and exports are handled locally on your
-          device</strong> for the core workflow. We do not operate a default cloud pipeline that receives your finished
-          recordings merely because you used the Extension. Certain technical signals and limited metadata may still be
-          processed (for example, through Chrome, update mechanisms, or support correspondence you initiate). The Site
-          may process standard server and analytics data as described below.
+          Your recordings, camera and audio tracks, thumbnails, edits and pointer data stay on your device.
+          The Extension processes and exports them locally. We receive feedback and Pro notification requests
+          through Google Apps Script. Section 4 explains what each action sends, including in version 2.7.5.
+          Visiting the Site and contacting support are separate from recording.
         </p>
       </section>
 
@@ -81,11 +80,23 @@ export default function PrivacyPolicy() {
         <p>Depending on how you interact with us, we may process:</p>
         <ul>
           <li>
-            <strong>Extension and capture-related technical data.</strong> Information necessary to run the Extension in
-            Chrome (for example, permission states, internal storage of preferences you set, error logs that remain on
-            your device unless you choose to send them to us). Video, audio, and cursor trajectories recorded using the
-            Extension are processed <strong>on-device</strong> during the default export path described in our product
-            materials.
+            <strong>Recording data.</strong> Sections 6 and 7 describe what Chrome captures and stores locally.
+          </li>
+          <li>
+            <strong>Feedback.</strong> When you send a problem report, we receive your message, a negative feedback
+            label and any email address you provide so we can investigate and reply. Please leave sensitive details
+            out of your message.
+          </li>
+          <li>
+            <strong>Pro notifications.</strong> When you sign up, we receive your email address, a signup event,
+            the feature name (shareable links) and the displayed price to measure interest and send a launch notice.
+            In version 2.7.5, opening the signup form also sends a click event with the feature and price, without
+            your email. In the revised forms, opening or closing a form alone sends nothing.
+          </li>
+          <li>
+            <strong>Delivery.</strong> These feedback and Pro events include the Extension version and time.
+            Google processes the requests for us through Google Apps Script over HTTPS. The Extension attaches
+            no recordings, audio, thumbnails or pointer coordinates. The review link opens the Chrome Web Store.
           </li>
           <li>
             <strong>Site usage and communications.</strong> If you email support, we process the content of your message
@@ -142,25 +153,48 @@ export default function PrivacyPolicy() {
       <section className="legal-section" aria-labelledby="p-local">
         <h2 id="p-local">6. Local processing by the Extension</h2>
         <p>
-          Simple Screen Recorder uses Chrome APIs to capture tab or screen content you expressly choose to record and
-          to provide editing and export features. For the default workflow, encoding and export (including use of
-          bundled components such as FFmpeg.wasm where available) occur in your browser environment. We do not receive
-          a copy of your recording merely because you exported it locally.
+          You choose a tab, window or screen in Chrome. You can include available display audio, a microphone
+          and a separate webcam track. If you have enabled a device and granted permission, the Extension may
+          open it during setup for preview or preparation. Editing and encoding, including conversion with
+          FFmpeg.wasm, run in your browser.
         </p>
         <p>
-          The Extension may inject limited scripts on pages you record for accuracy of click-to-zoom behavior. Those
-          mechanisms are used for capture functionality, not for building an advertising profile of your browsing across
-          sites.
+          For Auto Zoom, a page script can collect pointer positions, clicks, double-clicks and their timing
+          from visible, focused top-level pages. A countdown can appear on multiple pages. For a tab or window,
+          the Extension compares colored countdown markers with the shared video locally. If it cannot identify
+          the source, it skips automatic tracking.
+        </p>
+        <ul>
+          <li>Tab recording follows the identified tab across supported pages.</li>
+          <li>Window recording can follow supported tabs as you switch within that Chrome window.</li>
+          <li>Screen recording can include focused pages across Chrome windows. Tracking is disabled when
+            Chrome reports an extended desktop.</li>
+        </ul>
+        <p>
+          The script sends samples to the recorder on your device. It releases temporary batches after
+          acknowledgment or when tracking stops. The saved timeline excludes events during pauses.
         </p>
       </section>
 
       <section className="legal-section" aria-labelledby="p-permissions">
         <h2 id="p-permissions">7. Chrome permissions and storage</h2>
         <p>
-          The Extension requests only permissions reasonably necessary for its stated features (for example, active tab /
-          desktop capture, storage of user preferences, and host access consistent with Chrome Web Store disclosures). If
-          you revoke permissions, certain features will not function. You may uninstall the Extension at any time via
-          Chrome&apos;s extension manager, which stops further processing by the Extension on your device.
+          Access to HTTP and HTTPS pages and local files you allow in Chrome supports the countdown and Auto Zoom.
+          The scripting permission initializes these features on already open tabs after installation or updates.
+          Version 2.7.5 also requests tabs and activeTab access.
+          The Extension uses tab identifiers to return you to the recorder or your previous tab, storage for settings
+          and session state, and the downloads permission to save files you request. Revoking access can limit these features.
+        </p>
+        <p>
+          The local library stores media in private browser storage and project details in IndexedDB, including
+          timestamps, thumbnails, pointer history, timeline edits, camera layout, crop and export settings.
+          Session storage holds recorder tab and document identifiers. A temporary identifier connects scripts
+          to a recording until it stops or the session is cleaned up.
+        </p>
+        <p>
+          Preferences, export count, feedback prompt status and Pro signup status stay in browser storage until
+          changed or cleared. Version 2.7.5 can store a signup email locally. The updated recorder replaces it
+          with a yes/no flag the next time it opens with storage available. This does not cancel a signup.
         </p>
       </section>
 
@@ -180,16 +214,28 @@ export default function PrivacyPolicy() {
             confidentiality and continuity obligations.
           </li>
         </ul>
-        <p>We do not sell personal information as a conventional &quot;sale&quot; for monetary consideration.</p>
+        <p>We do not sell Extension user data or use it for advertising.</p>
+        <p>
+          Our use of information received from Google APIs complies with the{' '}
+          <a href="https://developer.chrome.com/docs/webstore/program-policies/policies#limited-use">
+            Chrome Web Store User Data Policy, including its Limited Use requirements
+          </a>.
+        </p>
       </section>
 
       <section className="legal-section" aria-labelledby="p-retention">
         <h2 id="p-retention">9. Retention</h2>
         <p>
-          We retain personal data only as long as necessary for the purposes described, unless a longer period is
-          required by law. Support emails are retained according to operational needs and legal hold requirements.
-          Server logs, if collected, are rotated on a schedule consistent with security monitoring. Extension recordings
-          remain under your control on your device unless you transmit them elsewhere.
+          Library projects have no scheduled expiry. You can delete them in the library. The Extension removes
+          older projects first to keep up to 20 recordings and 500 MiB of media. Low storage can prevent saving.
+          Export an oversized or unsaved recording before leaving the editor. Deleting a project does not remove
+          files you downloaded. Clearing browser data or uninstalling the Extension can erase local projects.
+        </p>
+        <p>
+          We keep feedback and support messages as needed to investigate issues and respond, and Pro details
+          as needed to assess interest and send the requested notice, unless the law requires longer retention.
+          We rotate Site logs according to security needs. Clearing local data does not delete submissions.
+          Email us using Section 2 to cancel a notification or request deletion of submitted information.
         </p>
       </section>
 
@@ -272,7 +318,7 @@ export default function PrivacyPolicy() {
         <p>
           Questions about this Policy or your personal data:{' '}
           <a href={SUPPORT_MAILTO} title={SUPPORT_MAILTO_TITLE}>
-            contact us by email
+            {SUPPORT_EMAIL}
           </a>
           .
         </p>
