@@ -105,8 +105,8 @@ export default function TermsOfService() {
           The Extension uses FFmpeg.wasm for local media conversion. The bundled FFmpeg core includes
           GPL-licensed codecs such as x264 and x265. The JavaScript wrapper is licensed separately under
           the MIT License. See the{' '}
-          <a href="https://github.com/ffmpegwasm/ffmpeg.wasm/tree/71aa99d37c02a7b4c435275ca9ef50e612f6efa1">
-            upstream source and build scripts for @ffmpeg/core 0.12.10
+          <a href="https://github.com/ikai-design/ssr_pp/releases/tag/ffmpeg-core-0.12.10">
+            source archive, checksums and build instructions for @ffmpeg/core 0.12.10
           </a>{' '}
           and the <a href="https://ffmpeg.org/legal.html">FFmpeg licensing information</a>.
         </p>
