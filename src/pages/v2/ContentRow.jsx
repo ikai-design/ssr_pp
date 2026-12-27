@@ -1,13 +1,15 @@
-export function ContentRow({ title, body, visual, copyFooter, className, id, bareVisual }) {
+export function ContentRow({ title, body, visual, copyFooter, className, id, bareVisual, number, headingLevel = 3 }) {
+  const Heading = headingLevel === 2 ? 'h2' : 'h3';
   return (
     <article
       id={id}
       className={`v2-content-row${className ? ` ${className}` : ''}`}
     >
       <div className="v2-content-row__copy">
-        <h3 className="v2-content-row__title">
+        {number ? <span className="h-label h-step">Step {number}</span> : null}
+        <Heading className="v2-content-row__title">
           {title}
-        </h3>
+        </Heading>
         {body ? <p className="v2-content-row__body v2-body-text">{body}</p> : null}
         {copyFooter ? <div className="v2-content-row__footer">{copyFooter}</div> : null}
       </div>

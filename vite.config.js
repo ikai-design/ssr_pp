@@ -2,6 +2,32 @@ import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
+const PUBLIC_INDEXES = new Set([
+  '/blog',
+  '/blog/when-ai-gets-you-to-working-too-fast',
+  '/loom-alternative',
+  '/screen-studio-alternative',
+  '/cap-alternative',
+  '/free-chrome-extension',
+]);
+
+/** Local public URLs now render the Studio pages. Keep the old HTML files as the copy source. */
+function serveStudioPublicPages() {
+  const rewrite = (req, _res, next) => {
+    const [pathname, search] = (req.url || '').split('?');
+    const clean = pathname.replace(/\/$/, '') || '/';
+    if (!PUBLIC_INDEXES.has(clean)) return next();
+    req.url = `/index.html${search ? `?${search}` : ''}`;
+    next();
+  };
+  return {
+    name: 'serve-studio-public-pages',
+    configureServer(server) {
+      server.middlewares.use(rewrite);
+    },
+  };
+}
+
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
@@ -11,6 +37,7 @@ export default defineConfig(({ mode }) => {
     plugins: [
       react(),
       tailwindcss(),
+      serveStudioPublicPages(),
       {
         name: 'inject-og-absolute-urls',
         transformIndexHtml(html) {
