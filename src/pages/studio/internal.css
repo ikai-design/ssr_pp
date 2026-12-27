@@ -1,0 +1,222 @@
+.st-internal {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+.st-internal footer {
+  border-top: 1px solid var(--line);
+  margin-block: 0;
+}
+.st-document {
+  margin-block: 0;
+  padding: 72px 0 110px;
+}
+.st-document h1 {
+  margin: 0 0 20px;
+  font-size: clamp(46px, 6vw, 84px);
+}
+.st-document > p {
+  font-size: 15px;
+}
+.st-document > p span + span:before {
+  content: ' · ';
+}
+.st-reading {
+  display: grid;
+  grid-template-columns: 27% 62%;
+  justify-content: space-between;
+  margin-top: 64px;
+  border-top: 1px solid var(--line);
+  padding-top: 48px;
+  align-items: start;
+}
+.st-reading aside {
+  position: sticky;
+  top: 32px;
+}
+.st-reading strong {
+  font-weight: 600;
+}
+.st-reading aside nav {
+  position: relative;
+  display: block;
+  margin-top: 16px;
+  max-height: calc(100svh - 110px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.st-reading aside a {
+  display: block;
+  color: #65656a;
+  line-height: 1.35;
+  padding: 7px 12px;
+  border-left: 2px solid #eee;
+}
+.st-reading aside a[aria-current],
+.st-reading aside a:hover {
+  color: #111;
+  border-color: #111;
+  opacity: 1;
+}
+.st-reading select {
+  display: none;
+}
+.st-document article section {
+  display: block;
+  padding: 44px 0;
+}
+.st-document article section:first-child {
+  padding-top: 0;
+}
+.st-document article section:last-child {
+  border: 0;
+}
+.st-document article h2 {
+  font-size: clamp(26px, 2.4vw, 36px);
+  letter-spacing: -0.043em;
+  line-height: 1.15;
+  scroll-margin-top: 94px;
+  margin: 0 0 24px;
+}
+.st-document article :is(p, ul, ol) {
+  max-width: none;
+  font-size: 17px;
+  font-weight: 410;
+  color: #424247;
+  line-height: 1.7;
+  margin-top: 16px;
+  overflow-wrap: anywhere;
+}
+.st-document article ul {
+  list-style: disc;
+  padding-left: 22px;
+}
+.st-document article li + li {
+  margin-top: 10px;
+}
+.st-document article a {
+  display: inline;
+  margin: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: #111;
+}
+.st-document article .st-legal-note {
+  background: #f7f7f6;
+  border-radius: 12px;
+  padding: 20px;
+  font-size: 15px;
+}
+.st-error {
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+  padding: 40px 5% 62px;
+}
+.st-time {
+  width: min(580px, 100%);
+  margin-bottom: 32px;
+}
+.st-time output {
+  display: block;
+  font-size: min(13vw, 158px);
+  line-height: 1.55;
+  letter-spacing: -0.045em;
+  padding-right: 0.045em;
+  font-weight: 520;
+  font-variant-numeric: tabular-nums;
+  background: var(--aurora);
+  border-radius: 18px;
+}
+.st-time > div,
+.st-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 14px;
+}
+.st-time input {
+  min-width: 0;
+  flex: 1;
+  appearance: none;
+  height: 30px;
+  background:
+    repeating-linear-gradient(90deg, #babcc2 0 1px, transparent 1px 2%) center/100% 11px no-repeat,
+    repeating-linear-gradient(90deg, #555 0 1px, transparent 1px 10%) center/100% 21px no-repeat;
+  cursor: ew-resize;
+}
+.st-time input::-webkit-slider-thumb {
+  appearance: none;
+  width: 4px;
+  height: 30px;
+  border-radius: 3px;
+  background: #ff554b;
+}
+.st-time button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.st-time button:hover {
+  background: #eee;
+}
+.st-time svg {
+  width: 19px;
+}
+.st-error small {
+  font-size: 14px;
+  color: var(--muted);
+}
+.st-error h1 {
+  margin: 12px 0 16px;
+  font-size: clamp(38px, 4.7vw, 68px);
+}
+.st-error p {
+  max-width: 420px;
+}
+@media (max-width: 800px) {
+  .st-document {
+    padding: 48px 0;
+  }
+  .st-document > p span {
+    display: block;
+    line-height: 1.7;
+  }
+  .st-document > p span + span:before {
+    display: none;
+  }
+  .st-reading {
+    display: block;
+    margin-top: 36px;
+    padding: 0;
+  }
+  .st-reading aside {
+    background: white;
+    top: 0;
+    padding: 14px 0;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .st-reading aside :is(nav, strong) {
+    display: none;
+  }
+  .st-reading select {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background: #f6f6f5;
+    border-radius: 8px;
+    font-size: 16px;
+  }
+  .st-document article :is(p, ul) {
+    font-size: 16px;
+  }
+  .st-time output {
+    font-size: 23vw;
+  }
+  .st-error {
+    padding-block: 52px;
+  }
+}

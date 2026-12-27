@@ -1,0 +1,476 @@
+.st-reviews-switch-stack {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 12px 8px;
+  background: linear-gradient(#fff 70%, transparent);
+}
+.studio #reviews[data-reviews] {
+  scroll-margin-top: 118px;
+}
+.st-reviews-switch {
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  background: #111110;
+  border-radius: 12px;
+  box-shadow: 0 10px 28px -16px #1118;
+}
+.st-reviews-switch.is-sub {
+  background: #fff;
+  box-shadow: 0 0 0 1px #e6e8ed, 0 10px 28px -16px #1118;
+}
+.st-reviews-switch.is-sub a {
+  color: #111110;
+}
+.st-reviews-switch.is-sub a[aria-current='page'] {
+  background: #111110;
+  color: #fff;
+}
+.st-reviews-switch.is-sub a:focus-visible {
+  outline-color: #111110;
+}
+.st-reviews-switch a {
+  min-height: 34px;
+  padding: 0 12px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 510;
+  border-radius: 8px;
+}
+.st-reviews-switch a:hover {
+  opacity: 0.72;
+}
+.st-reviews-switch a[aria-current='page'] {
+  background: #fff;
+  color: #111110;
+}
+.st-reviews-switch a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.studio #reviews[data-reviews] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  align-items: start;
+}
+.studio #reviews[data-reviews] h2 {
+  margin: 0;
+}
+.studio #reviews[data-reviews] figure,
+.studio #reviews[data-reviews] blockquote,
+.studio #reviews[data-reviews] figcaption {
+  margin: 0;
+}
+.studio #reviews[data-reviews] figcaption {
+  display: block;
+}
+.studio #reviews[data-reviews] blockquote p {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 450;
+  letter-spacing: -0.035em;
+}
+.studio #reviews[data-reviews] .st-rv-rating p {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 490;
+  letter-spacing: -0.03em;
+}
+.studio #reviews[data-reviews] .st-rv-rating svg {
+  margin-top: 3px;
+}
+.studio #reviews[data-reviews] .st-rv-rating a,
+.studio #reviews[data-reviews] .st-rv-maker a {
+  margin-top: 16px;
+  font-weight: 540;
+}
+.studio #reviews[data-reviews] .st-rv-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.studio #reviews[data-reviews] .st-rv-person img,
+.studio #reviews[data-reviews] .st-rv-maker img {
+  border-radius: 50%;
+  object-fit: cover;
+  background: #f3f3f1;
+  flex-shrink: 0;
+}
+.studio #reviews[data-reviews] .st-rv-person > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.studio #reviews[data-reviews] .st-rv-name {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 540;
+  letter-spacing: -0.03em;
+}
+.studio #reviews[data-reviews] .st-rv-role,
+.studio #reviews[data-reviews] time {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 450;
+}
+.studio #reviews[data-reviews] .st-rv-maker {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.studio #reviews[data-reviews] .st-rv-maker img {
+  width: 48px;
+  height: 48px;
+}
+.studio #reviews[data-reviews] .st-rv-maker-name {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 540;
+  letter-spacing: -0.03em;
+}
+.studio #reviews[data-reviews] .st-rv-maker p {
+  max-width: 38rem;
+  margin: 0;
+  font-size: 16px;
+}
+
+/* 1 Precise — Attio: tight type, even columns, attribution kept with the quote. */
+.studio #reviews[data-reviews='structured'] .st-rv-structured-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 40px;
+}
+.studio #reviews[data-reviews='structured'] .st-rv-rating {
+  max-width: 22rem;
+  padding-bottom: 4px;
+  text-align: right;
+}
+.studio #reviews[data-reviews='structured'] .st-rv-rating p {
+  justify-content: flex-end;
+}
+.studio #reviews[data-reviews='structured'] .st-rv-rating a {
+  justify-content: flex-end;
+  width: 100%;
+}
+.studio #reviews[data-reviews='structured'] .st-rv-structured-quotes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 56px;
+  list-style: none;
+  margin: 56px 0 0;
+  padding: 0;
+}
+.studio #reviews[data-reviews='structured'] .st-rv-structured-quotes li {
+  display: flex;
+  min-width: 0;
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+}
+.studio #reviews[data-reviews='structured'] .st-rv-structured-quotes figure {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100%;
+}
+.studio #reviews[data-reviews='structured'] blockquote p {
+  max-width: 28rem;
+  font-size: 22px;
+  line-height: 1.34;
+}
+.studio #reviews[data-reviews='structured'] figcaption {
+  margin-top: auto;
+  padding-top: 18px;
+}
+.studio #reviews[data-reviews='structured'] .st-rv-maker {
+  margin-top: 18px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  max-width: 46rem;
+}
+.studio #reviews[data-reviews='structured'] .st-rv-structured-lead {
+  min-width: 0;
+}
+.studio #reviews[data-reviews='structured'] .st-rv-maker-role {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 450;
+}
+.studio #reviews[data-reviews='structured'] .st-rv-maker-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 56px;
+  align-items: center;
+  margin-top: 18px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.studio #reviews[data-reviews='structured'] .st-rv-maker-id {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.studio #reviews[data-reviews='structured'] .st-rv-maker-id img,
+.studio #reviews[data-reviews='structured'] .st-rv-maker.is-intro img,
+.studio #reviews[data-reviews='structured'] .st-rv-maker.is-credit img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.studio #reviews[data-reviews='structured'] .st-rv-maker-copy p {
+  max-width: 28rem;
+  margin: 0;
+  font-size: 16px;
+}
+.studio #reviews[data-reviews='structured'] .st-rv-maker-copy a,
+.studio #reviews[data-reviews='structured'] .st-rv-maker.is-intro a,
+.studio #reviews[data-reviews='structured'] .st-rv-maker.is-credit a {
+  margin-top: 14px;
+  font-weight: 540;
+}
+.studio #reviews[data-maker='intro'] .st-rv-structured-intro {
+  align-items: start;
+}
+.studio #reviews[data-maker='intro'] .st-rv-rating {
+  padding-top: 8px;
+}
+.studio #reviews[data-reviews='structured'] .st-rv-maker.is-intro {
+  margin-top: 28px;
+  padding-top: 0;
+  border-top: 0;
+  max-width: 28rem;
+}
+.studio #reviews[data-reviews='structured'] .st-rv-maker.is-intro .st-rv-maker-id,
+.studio #reviews[data-reviews='structured'] .st-rv-maker.is-credit .st-rv-maker-id {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.studio #reviews[data-reviews='structured'] .st-rv-maker.is-intro a {
+  margin-top: 10px;
+}
+.studio #reviews[data-reviews='structured'] .st-rv-maker.is-credit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 18px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  max-width: none;
+}
+.studio #reviews[data-reviews='structured'] .st-rv-maker.is-credit .st-rv-maker-name {
+  margin: 0;
+}
+.studio #reviews[data-reviews='structured'] .st-rv-maker.is-credit a {
+  margin-top: 0;
+}
+
+/* 2 Scale — Bending Spoons: one large voice, quieter supporting quotes, filled left column. */
+.studio #reviews[data-reviews='scale'] {
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  grid-template-rows: auto 1fr;
+  gap: 28px 56px;
+}
+.studio #reviews[data-reviews='scale'] .st-rv-scale-side {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.studio #reviews[data-reviews='scale'] .st-rv-scale-quotes {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+.studio #reviews[data-reviews='scale'] > [data-reveal]:last-child {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: end;
+}
+.studio #reviews[data-reviews='scale'] h2 {
+  margin-bottom: 22px;
+}
+.studio #reviews[data-reviews='scale'] .st-rv-rating {
+  max-width: 24rem;
+}
+.studio #reviews[data-reviews='scale'] .st-rv-maker.is-compact {
+  align-self: end;
+  max-width: 26rem;
+}
+.studio #reviews[data-reviews='scale'] .st-rv-scale-quotes > figure blockquote p {
+  max-width: 34rem;
+  font-size: clamp(32px, 3.6vw, 44px);
+  line-height: 1.16;
+  letter-spacing: -0.048em;
+  font-weight: 500;
+}
+.studio #reviews[data-reviews='scale'] .st-rv-scale-quotes > figure figcaption {
+  margin-top: 22px;
+}
+.studio #reviews[data-reviews='scale'] .st-rv-scale-quotes ul {
+  list-style: none;
+  margin: 36px 0 0;
+  padding: 28px 0 0;
+  border-top: 1px solid var(--line);
+}
+.studio #reviews[data-reviews='scale'] .st-rv-scale-quotes li + li {
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.studio #reviews[data-reviews='scale'] .st-rv-scale-quotes li blockquote p {
+  max-width: 34rem;
+  color: #2a2b30;
+  font-size: 16px;
+  line-height: 1.45;
+  letter-spacing: -0.028em;
+}
+.studio #reviews[data-reviews='scale'] .st-rv-scale-quotes li figcaption {
+  margin-top: 12px;
+}
+.studio #reviews[data-reviews='scale'] .st-rv-scale-quotes li .st-rv-name {
+  font-size: 13px;
+}
+
+/* 3 Air — ElevenLabs: full-width rows, quote on the left, person on the right. */
+.studio #reviews[data-reviews='air'] .st-rv-air-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 40px;
+  align-items: end;
+}
+.studio #reviews[data-reviews='air'] .st-rv-rating {
+  max-width: 26rem;
+  justify-self: end;
+  text-align: right;
+}
+.studio #reviews[data-reviews='air'] .st-rv-rating p {
+  justify-content: flex-end;
+}
+.studio #reviews[data-reviews='air'] .st-rv-rating a {
+  justify-content: flex-end;
+  width: 100%;
+}
+.studio #reviews[data-reviews='air'] .st-rv-air-quotes {
+  list-style: none;
+  margin: 80px 0 0;
+  padding: 0;
+}
+.studio #reviews[data-reviews='air'] .st-rv-air-quotes li + li {
+  margin-top: 56px;
+}
+.studio #reviews[data-reviews='air'] .st-rv-air-quotes figure {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(220px, 0.65fr);
+  gap: 28px 48px;
+  align-items: center;
+}
+.studio #reviews[data-reviews='air'] blockquote p {
+  max-width: 36rem;
+  font-size: 26px;
+  line-height: 1.32;
+}
+.studio #reviews[data-reviews='air'] figcaption {
+  margin-top: 0;
+  justify-self: start;
+}
+.studio #reviews[data-reviews='air'] .st-rv-maker {
+  margin-top: 80px;
+  max-width: 42rem;
+}
+
+@media (max-width: 900px) {
+  .studio #reviews[data-reviews='structured'] .st-rv-structured-intro,
+  .studio #reviews[data-reviews='air'] .st-rv-air-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .studio #reviews[data-reviews='structured'] .st-rv-rating,
+  .studio #reviews[data-reviews='air'] .st-rv-rating {
+    justify-self: start;
+    text-align: left;
+  }
+  .studio #reviews[data-reviews='structured'] .st-rv-rating p,
+  .studio #reviews[data-reviews='air'] .st-rv-rating p,
+  .studio #reviews[data-reviews='structured'] .st-rv-rating a,
+  .studio #reviews[data-reviews='air'] .st-rv-rating a {
+    justify-content: flex-start;
+  }
+  .studio #reviews[data-reviews='air'] .st-rv-air-quotes figure {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .studio #reviews[data-reviews='air'] figcaption {
+    justify-self: start;
+  }
+  .studio #reviews[data-reviews='scale'] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+  .studio #reviews[data-reviews='scale'] .st-rv-scale-side,
+  .studio #reviews[data-reviews='scale'] .st-rv-scale-quotes,
+  .studio #reviews[data-reviews='scale'] > [data-reveal]:last-child {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .studio #reviews[data-reviews='scale'] .st-rv-maker.is-compact {
+    margin-top: 8px;
+  }
+  .studio #reviews[data-reviews='structured'] .st-rv-maker-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .studio #reviews[data-reviews='structured'] .st-rv-maker.is-credit {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+@media (max-width: 700px) {
+  .st-reviews-switch-stack {
+    width: 100%;
+  }
+  .st-reviews-switch {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .st-reviews-switch a {
+    padding: 0 8px;
+    font-size: 12px;
+  }
+  .studio #reviews[data-reviews='structured'] .st-rv-structured-quotes {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 36px;
+    gap: 0;
+  }
+  .studio #reviews[data-reviews='structured'] blockquote p,
+  .studio #reviews[data-reviews='air'] blockquote p {
+    font-size: 20px;
+  }
+  .studio #reviews[data-reviews='scale'] .st-rv-scale-quotes > figure blockquote p {
+    font-size: 28px;
+  }
+  .studio #reviews[data-reviews='air'] .st-rv-air-quotes,
+  .studio #reviews[data-reviews='air'] .st-rv-maker {
+    margin-top: 40px;
+  }
+  .studio #reviews[data-reviews='air'] .st-rv-air-quotes li + li {
+    margin-top: 36px;
+  }
+}
