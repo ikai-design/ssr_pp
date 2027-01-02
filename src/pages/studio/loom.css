@@ -4,7 +4,7 @@
 .st-loom-hero {
   position: relative;
   isolation: isolate;
-  background: linear-gradient(white 7%, #fffffff2 24%, #ffffff85 47%, transparent 77%), var(--aurora);
+  background: linear-gradient(white 7%, #fffffff2 24%, #ffffff85 47%, transparent 77%), var(--aurora-lqip);
   padding: 18px 0 36px;
   overflow: hidden;
 }
@@ -334,12 +334,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .st-loom-hero:before {
-    content: '';
-    position: absolute;
-    inset: -4%;
-    z-index: 0;
-    background: inherit;
+  html[data-aurora='ready'] .st-loom-hero:before {
     animation: st-aurora 16s ease-in-out alternate 2;
   }
   .st-loom[data-motion='ready'] [data-reveal] {

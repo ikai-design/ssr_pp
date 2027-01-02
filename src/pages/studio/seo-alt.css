@@ -7,7 +7,7 @@
 .st-alt:not(.st-alt-editorial) .st-alt-hero {
   background:
     linear-gradient(white 8%, #fffffff2 28%, #ffffff99 58%, transparent 88%),
-    var(--aurora);
+    var(--aurora-lqip);
   padding-bottom: 40px;
 }
 .st-alt-editorial .st-wrap {

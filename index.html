@@ -28,6 +28,43 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" href="/studio/geist.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/studio/aurora-lqip.webp" as="image" type="image/webp" fetchpriority="high">
+    <link rel="preload" href="/studio/aurora.webp" as="image" type="image/webp" fetchpriority="high">
+    <link rel="preload" href="/studio/presenter.jpg" as="image" type="image/jpeg">
+    <script>
+      (function () {
+        var img = new Image();
+        img.src = '/studio/aurora.webp';
+        var ready = function () {
+          document.documentElement.dataset.aurora = 'ready';
+        };
+        if (img.decode) img.decode().then(ready).catch(function () {});
+        else img.onload = ready;
+      })();
+    </script>
+    <noscript>
+      <style>
+        html {
+          --aurora-photo: url(/studio/aurora.webp) center / cover;
+        }
+        .studio {
+          --aurora: url(/studio/aurora.webp) center / cover;
+        }
+        .st-hero,
+        .st-loom-hero,
+        .st-alt:not(.st-alt-editorial) .st-alt-hero {
+          background:
+            linear-gradient(white 7%, #fffffff2 24%, #ffffff85 47%, transparent 77%),
+            url(/studio/aurora.webp) center / cover;
+        }
+        .st-hero:before,
+        .st-loom-hero:before,
+        .st-alt:not(.st-alt-editorial) .st-alt-hero:before {
+          opacity: 1;
+        }
+      </style>
+    </noscript>
   </head>
   <body>
     <div id="root"></div>

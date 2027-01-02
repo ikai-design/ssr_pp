@@ -1,6 +1,6 @@
 @font-face {
   font-family: StudioGeist;
-  src: url(../attio/geist.woff2) format('woff2');
+  src: url(/studio/geist.woff2) format('woff2');
   font-weight: 100 900;
   font-display: swap;
 }
@@ -8,7 +8,9 @@
   --ink: #111110;
   --muted: #565963;
   --line: #e6e8ed;
-  --aurora: url(../eleven/aurora.jpg) center/cover;
+  --aurora-lqip: #f0b48a url(/studio/aurora-lqip.webp) center / cover;
+  --aurora-photo: url(/studio/aurora.webp) center / cover;
+  --aurora: var(--aurora-lqip);
   background: white;
   color: var(--ink);
   font:
@@ -148,9 +150,35 @@
   align-items: center;
   justify-content: space-between;
 }
+html[data-aurora='ready'] .studio {
+  --aurora: var(--aurora-photo);
+}
+.st-hero,
+.st-loom-hero,
+.st-alt:not(.st-alt-editorial) .st-alt-hero {
+  position: relative;
+  isolation: isolate;
+}
+.st-hero:before,
+.st-loom-hero:before,
+.st-alt:not(.st-alt-editorial) .st-alt-hero:before {
+  content: '';
+  position: absolute;
+  inset: -4%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(white 7%, #fffffff2 24%, #ffffff85 47%, transparent 77%),
+    var(--aurora-photo);
+  opacity: 0;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-aurora='ready'] :is(.st-hero, .st-loom-hero, .st-alt:not(.st-alt-editorial) .st-alt-hero):before {
+  opacity: 1;
+}
 .st-hero {
   text-align: center;
-  background: linear-gradient(white 7%, #fffffff2 24%, #ffffff85 47%, transparent 77%), var(--aurora);
+  background: linear-gradient(white 7%, #fffffff2 24%, #ffffff85 47%, transparent 77%), var(--aurora-lqip);
   padding-bottom: 32px;
   overflow: hidden;
   & p {
@@ -474,7 +502,7 @@
   height: 100%;
   background:
     linear-gradient(#14244d55, transparent 36%, #030f2d85),
-    url(../attio/alpine.jpg) center/cover;
+    #4d5c70;
   color: white;
   padding: 3% 5%;
   font-size: 1.65cqw;
@@ -517,6 +545,11 @@
     letter-spacing: -0.075em;
     margin: 1% 0 3%;
   }
+}
+.studio[data-alpine] .st-site {
+  background:
+    linear-gradient(#14244d55, transparent 36%, #030f2d85),
+    url(../attio/alpine.jpg) center/cover;
 }
 .st-pointer {
   position: absolute;
@@ -1277,13 +1310,16 @@
     box-shadow: 0 4px 12px #1112;
   }
   & .st-cover {
-    background: url(../attio/alpine.jpg) center/cover;
+    background: #6d7c86;
     color: white;
     font:
       10cqw Georgia,
       serif;
     letter-spacing: -0.07em;
     padding: 19% 5% 0;
+  }
+  .studio[data-alpine] & .st-cover {
+    background: url(../attio/alpine.jpg) center/cover;
   }
   & .st-cover + img {
     position: absolute;
@@ -1325,7 +1361,12 @@
   .st-hero {
     background:
       linear-gradient(white 7%, #fffffff2 24%, #ffffff66 54%, transparent 86%),
-      url(../eleven/aurora.jpg) center/100% 100%;
+      #f0b48a url(/studio/aurora-lqip.webp) center / 100% 100%;
+  }
+  .st-hero:before {
+    background:
+      linear-gradient(white 7%, #fffffff2 24%, #ffffff66 54%, transparent 86%),
+      url(/studio/aurora.webp) center / 100% 100%;
   }
 }
 @media (prefers-reduced-motion: no-preference) {

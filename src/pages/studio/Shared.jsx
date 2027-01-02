@@ -4,6 +4,7 @@ import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { CHROME_WEB_STORE_URL, TALLY_FEEDBACK_URL, SUPPORT_MAILTO } from '../../config';
 import { ChromeIcon } from '../v2/home/ChromeIcon';
 import { homeHref, siteHref } from './studioLinks';
+import './aurora.js';
 
 function Brand() {
   const { pathname } = useLocation();

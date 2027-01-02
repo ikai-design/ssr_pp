@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import poster from './presenter.jpg';
 import src from './presenter.mp4';
+
+const poster = '/studio/presenter.jpg';
 
 export default function Presenter({ className, alt = '', active = true, decorative = false, ...rest }) {
   const ref = useRef(null);
@@ -9,6 +10,7 @@ export default function Presenter({ className, alt = '', active = true, decorati
   );
   const [failed, setFailed] = useState(false);
   const [visible, setVisible] = useState(true);
+  const [live, setLive] = useState(false);
 
   useEffect(() => {
     const mq = matchMedia('(prefers-reduced-motion: reduce)');
@@ -26,9 +28,22 @@ export default function Presenter({ className, alt = '', active = true, decorati
     });
     observer.observe(node);
     return () => observer.disconnect();
-  }, [reduce, failed]);
+  }, [reduce, failed, live]);
 
-  const play = active && visible && !reduce && !failed;
+  useEffect(() => {
+    if (reduce) return;
+    let idle = 0;
+    let timer = 0;
+    const start = () => setLive(true);
+    if (typeof requestIdleCallback === 'function') idle = requestIdleCallback(start, { timeout: 900 });
+    else timer = setTimeout(start, 280);
+    return () => {
+      if (idle && typeof cancelIdleCallback === 'function') cancelIdleCallback(idle);
+      if (timer) clearTimeout(timer);
+    };
+  }, [reduce]);
+
+  const play = live && active && visible && !reduce && !failed;
 
   useEffect(() => {
     const video = ref.current;
@@ -61,12 +76,12 @@ export default function Presenter({ className, alt = '', active = true, decorati
     <video
       ref={ref}
       className={className}
-      src={src}
+      src={live ? src : undefined}
       poster={poster}
       muted
       loop
       playsInline
-      preload="metadata"
+      preload={live ? 'metadata' : 'none'}
       disablePictureInPicture
       aria-hidden={decorative || !alt ? true : undefined}
       aria-label={!decorative && alt ? alt : undefined}

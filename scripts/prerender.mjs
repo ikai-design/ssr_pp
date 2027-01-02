@@ -58,9 +58,11 @@ function hashedAsset(prefix, ext) {
 }
 
 function withProductionAssets(html) {
-  return html
-    .replaceAll('/src/pages/studio/presenter.jpg', hashedAsset('presenter-', '.jpg'))
-    .replaceAll('/src/pages/studio/presenter.mp4', hashedAsset('presenter-', '.mp4'));
+  let next = html.replaceAll('/src/pages/studio/presenter.mp4', hashedAsset('presenter-', '.mp4'));
+  if (next.includes('/src/pages/studio/presenter.jpg')) {
+    next = next.replaceAll('/src/pages/studio/presenter.jpg', hashedAsset('presenter-', '.jpg'));
+  }
+  return next;
 }
 
 function escapeHtml(value) {
