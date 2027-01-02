@@ -147,16 +147,7 @@
   .st-face span {
     animation: st-pop 0.45s 0.44s var(--settle) backwards;
   }
-  .st-hero {
-    position: relative;
-    isolation: isolate;
-  }
-  .st-hero:before {
-    content: '';
-    position: absolute;
-    inset: -4%;
-    z-index: -1;
-    background: inherit;
+  html[data-aurora='ready'] .st-hero:before {
     animation: st-aurora 16s ease-in-out alternate 2;
   }
   .studio[data-visited] :is(.st-panel, .st-hint) {

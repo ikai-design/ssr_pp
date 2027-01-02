@@ -129,6 +129,25 @@ export default function Editor({ ref, camera, setCamera, mic, previewOnHover = f
       return () => cancelAnimationFrame(id);
     }
   }, [t]);
+  useEffect(() => {
+    const node = document.getElementById('editor');
+    const studio = node?.closest('.studio');
+    if (!node || !studio) return;
+    if (!('IntersectionObserver' in window)) {
+      studio.dataset.alpine = '';
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        studio.dataset.alpine = '';
+        observer.disconnect();
+      },
+      { rootMargin: '280px 0px' },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
   function scrub(value) {
     holdPreview();
     countdown(0);

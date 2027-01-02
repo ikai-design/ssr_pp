@@ -11,7 +11,6 @@ import {
 import { useCanonicalLink } from '../../hooks/useCanonicalLink';
 import { buildLandingJsonLd } from '../../seo/landingJsonLd';
 import { Header, Footer, Install, EndMark } from './Shared';
-import presenterPoster from './presenter.jpg';
 import Editor from './Editor';
 import Setup from './Setup';
 import HomeReviews from './HomeReviews';
@@ -177,7 +176,7 @@ export default function StudioPreview({ reviewsVariant, makerVariant } = {}) {
               </div>
               <div data-bg="0">
                 <div className="st-cover">The Alps</div>
-                <img src={presenterPoster} alt="" />
+                <img src="/studio/presenter.jpg" alt="" />
                 <span>00:12</span>
               </div>
             </div>
